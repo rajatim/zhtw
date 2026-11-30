@@ -25,6 +25,8 @@ uv run pytest
 make docs-build
 ```
 
+使用 Python 3.10 時，請以獨立的 Python 3.11 環境安裝開發用的 Git hooks。先執行 `uv tool install --python 3.11 pre-commit`，再於專案目錄執行 `pre-commit install`。
+
 若變更版本，所有 SDK 必須用 `make bump VERSION=X.Y.Z` 同步，不可手動只升一個套件。
 
 ## AI 與人工決策

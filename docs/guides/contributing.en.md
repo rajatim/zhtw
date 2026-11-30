@@ -25,6 +25,8 @@ uv run pytest
 make docs-build
 ```
 
+On Python 3.10, install the contributor hooks with a separate Python 3.11 environment. Run `uv tool install --python 3.11 pre-commit`, then `pre-commit install` in the checkout.
+
 If a version changes, use `make bump VERSION=X.Y.Z` to update every SDK. Never update only one package by hand.
 
 ## AI and human decisions
