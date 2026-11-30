@@ -14,9 +14,12 @@ This roadmap shows direction, not promised dates. Compatibility or scope changes
 
 The [experimental Python text profile](rule-schema-v2.en.md) is available on PyPI. Call `load_profile` to convert or explain text with approved rules from a local file. The `general` profile keeps the standard conversion behavior.
 
+## 4.6.1 released on November 30, 2026
+
+When two selected profile rules give different targets for the same source term, Python now reports the filename, the term, and each rule ID with its target. [4.6.1 release notes](https://github.com/rajatim/zhtw/releases/tag/v4.6.1)
+
 ## Next steps for 4.6.x
 
-- The first patch is planned to identify both rules and their targets when a custom file contains a conflict.
 - Use reports from people working with real dictionaries to guide improvements to authoring and migration. Those reports will help decide whether to add profile support to `zhtw explain` or another SDK.
 - Prepare independent data and review criteria for the next benchmark.
 

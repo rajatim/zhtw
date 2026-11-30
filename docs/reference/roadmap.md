@@ -14,9 +14,12 @@ Roadmap 是方向，不是日期承諾。相容性或範圍改變會先以 Issue
 
 PyPI 版已提供[實驗性 Python 文字 profile](rule-schema-v2.md)。呼叫 `load_profile` 即可用本機檔案中已核准的規則轉換文字或查詢命中原因。`general` profile 維持標準轉換行為。
 
+## 4.6.1 已於 2026 年 11 月 30 日發布
+
+當兩條選用的 profile 規則對同一來源詞指定不同目標時，Python 現在會列出檔名、來源詞，以及每條規則的 ID 與目標詞。[4.6.1 發布紀錄](https://github.com/rajatim/zhtw/releases/tag/v4.6.1)
+
 ## 4.6.x 後續規劃
 
-- 首個修正版預計改善自訂檔案的衝突訊息，列出兩條規則與各自的目標詞。
 - 蒐集實際編寫詞庫的使用者回饋，作為改善規則編寫與遷移工具的依據，再決定是否讓 `zhtw explain` 或其他 SDK 支援 profile。
 - 為下一輪評測準備獨立資料與審查準則。
 
