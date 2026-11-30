@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.6.0] - 2026-11-30
+
 ### Added
 - Python 開發版新增實驗性 `load_profile`，可用同一份自訂領域規則轉換文字並查詢命中規則。
 
@@ -594,7 +596,8 @@ Python / Java / Rust / .NET 程式碼與 4.0.0 **完全相同**，僅為滿足 m
 - `--exclude` 排除目錄
 - 自訂詞庫支援
 
-[Unreleased]: https://github.com/rajatim/zhtw/compare/v4.5.0...HEAD
+[Unreleased]: https://github.com/rajatim/zhtw/compare/v4.6.0...HEAD
+[4.6.0]: https://github.com/rajatim/zhtw/compare/v4.5.0...v4.6.0
 [4.5.0]: https://github.com/rajatim/zhtw/compare/v4.4.5...v4.5.0
 [4.4.5]: https://github.com/rajatim/zhtw/compare/v4.4.4...v4.4.5
 [4.4.4]: https://github.com/rajatim/zhtw/compare/v4.4.3...v4.4.4

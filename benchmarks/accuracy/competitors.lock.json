@@ -79,15 +79,15 @@
       "adapter": "local_python",
       "family": "zhtw",
       "package": "zhtw",
-      "version": "4.5.0",
+      "version": "4.6.0",
       "license": "MIT",
       "artifact_sha256": {
-        "sdk/data/zhtw-data.json": "b9f2867fd7313106aeb83b9f623c700c0d8d4ee4b7f0d5d634a5f78b8ab4c5ab"
+        "sdk/data/zhtw-data.json": "9cf815d8c695eceb6d18ccc3b1c5848b480d8c18e1c70b81d44b03156ffe9cb9"
       },
       "source_url": "https://github.com/rajatim/zhtw",
       "command": "from zhtw import convert; convert(text)",
       "locale_or_config": "default Simplified/HK Traditional to Taiwan Traditional rules",
-      "config_sha256": "b9f2867fd7313106aeb83b9f623c700c0d8d4ee4b7f0d5d634a5f78b8ab4c5ab",
+      "config_sha256": "9cf815d8c695eceb6d18ccc3b1c5848b480d8c18e1c70b81d44b03156ffe9cb9",
       "version_probe": "zhtw.__version__",
       "notes": "Primary candidate engine; preregistration additionally pins the immutable Git commit."
     },

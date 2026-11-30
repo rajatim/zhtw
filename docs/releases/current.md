@@ -1,6 +1,6 @@
 # 目前版本
 
-目前版本：**4.5.0**（2026-08-30）。[版本說明](https://github.com/rajatim/zhtw/releases/tag/v4.5.0)
+目前版本：**4.6.0**（2026-11-30）。[版本說明](https://github.com/rajatim/zhtw/releases/tag/v4.6.0)
 
 ## 4.5.0 重點
 
