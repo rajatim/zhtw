@@ -1,9 +1,12 @@
 # 4.6 development plan
 
-Status: Reviewed and approved for development  
-Date: 2026-11-30  
-Baseline: v4.5.0 (13030e8). Development starts from main at 7c797bc.  
-Delivery endpoint: tested development changes on main.
+**Status** — First development milestone implemented and reviewed.
+
+**Date** — 2026-11-30
+
+**Baseline** — v4.5.0 (13030e8). Development started from main at 7c797bc.
+
+**Delivery endpoint** — Tested development changes on main.
 
 ## Goal
 
@@ -26,6 +29,12 @@ Let a Python caller select explicitly supplied domain rules for one text convers
 ## Plan review
 
 The review resolved precedence, locale selection, and the release baseline. The preview reads local JSON with literal patterns and uses the existing schema validation. Each prepared object holds its own snapshot. Reopening the file builds a new snapshot. The default caches never hold profile rules. Keep a development tool that needs a newer interpreter separate from the supported Python 3.10 runtime.
+
+## First milestone results
+
+The Python preview passed all 21 frozen 4.5.0 conversion examples. The new tests cover conflicting targets, repeated IDs, file changes, locale selection and protected text. Both language references include the tested example. The release version remains 4.5.0 during development.
+
+The Python and TypeScript lockfiles now contain patched versions of the dependencies flagged at the start of this milestone. Local Python and npm dependency audits reported zero known vulnerabilities in the tested environments. The Node 20 tests exercised both module formats and packed installation. Python 3.10 users can install the development hooks in a separate Python 3.11 tool environment.
 
 ## Later milestones and release
 
