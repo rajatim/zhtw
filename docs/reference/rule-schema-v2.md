@@ -112,15 +112,21 @@ make export-check
 
 ## 4.5.0 不做的事
 
-- 不依 `domain` 自動套用 profile；這留到 4.6.0。
+- 不依 `domain` 自動套用 profile。從 4.6.0 起可明確選用。
 - 不依 `priority` 重新排列現有規則。
 - 不讓 `pending` 或 `rejected` 候選進正式轉換。
 - 不因 schema 遷移改變 leftmost-longest、identity guard、balanced 或 charmap 行為。
 - 不把資料格式遷移和詞彙文字修改混在同一個 commit。
 
-## 實驗性 Python 文字 profile（開發版預覽）
+## 實驗性 Python 文字 profile
 
-將上方的規則範例存成 `rules.json`。在開發版中，建立一次 profile 後，就能重複用來轉換多段文字。
+從 PyPI 安裝 4.6.0，即可試用文字 API。
+
+```bash
+python -m pip install zhtw==4.6.0
+```
+
+將上方的 JSON 範例存成 `rules.json`，載入一次即可用同一個 profile 處理多段文字。
 
 ```python
 from zhtw import load_profile

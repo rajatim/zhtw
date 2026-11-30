@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Python 自訂 profile 中的規則若對同一來源詞指定不同目標，錯誤訊息會列出檔名、來源詞、兩條規則的 ID 與各自的目標。
+
 ## [4.6.0] - 2026-11-30
 
 ### Added

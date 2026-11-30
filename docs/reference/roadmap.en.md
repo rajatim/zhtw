@@ -10,12 +10,15 @@ This roadmap shows direction, not promised dates. Compatibility or scope changes
 - Stronger cross-SDK packaging, verification, and release evidence.
 - Bilingual public product documentation and documentation gates.
 
-## 4.6.0: next stage
+## 4.6.0 released on November 30, 2026
 
-- Study explicit `domain` profiles without letting metadata change existing output before there is a clear contract.
-- Improve custom-rule authoring, validation errors, and migration tools.
-- Improve CLI and SDK guides from real user questions instead of creating many empty pages.
-- Prepare independent data and governance for the next fresh benchmark.
+The [experimental Python text profile](rule-schema-v2.en.md) is available on PyPI. Call `load_profile` to convert or explain text with approved rules from a local file. The `general` profile keeps the standard conversion behavior.
+
+## Next steps for 4.6.x
+
+- The first patch is planned to identify both rules and their targets when a custom file contains a conflict.
+- Use reports from people working with real dictionaries to guide improvements to authoring and migration. Those reports will help decide whether to add profile support to `zhtw explain` or another SDK.
+- Prepare independent data and review criteria for the next benchmark.
 
 ## 4.7.0 and 5.0.0: conditional direction
 

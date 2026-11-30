@@ -9,7 +9,7 @@ from .converter import _validate_sources, convert_text
 from .dictionary import load_profile_rules
 from .explain import ExplainResult, _load_explain_dictionary, explain_text
 from .matcher import Matcher
-from .rules import RULE_DOMAINS, RuleCatalogError
+from .rules import RULE_DOMAINS, RuleCatalogError, RuleRecord
 
 
 @dataclass(frozen=True, slots=True, repr=False)
@@ -54,26 +54,29 @@ def load_profile(
         raise RuleCatalogError("the general profile does not accept a rules file")
     if domain != "general" and rules_path is None:
         raise RuleCatalogError(f"profile {domain!r} requires a rules file")
-    selected = (
-        load_profile_rules(Path(rules_path), domain, sources) if rules_path is not None else ()
-    )
+    path = Path(rules_path) if rules_path is not None else None
+    selected = load_profile_rules(path, domain, sources) if path is not None else ()
     base, char_table = _load_explain_dictionary(sources)
     records = list(base.catalog)
-    if selected:
+    if path is not None and selected:
         builtin_ids = {record.id for record in records}
-        overrides: dict[str, str] = {}
+        overrides: dict[str, RuleRecord] = {}
         for record in selected:
             if record.id in builtin_ids:
                 raise RuleCatalogError(f"profile ID collides with a built-in rule: {record.id!r}")
-            if record.source in overrides and overrides[record.source] != record.target:
-                raise RuleCatalogError(f"conflicting profile targets for {record.source!r}")
-            overrides[record.source] = record.target
+            previous = overrides.get(record.source)
+            if previous is not None and previous.target != record.target:
+                raise RuleCatalogError(
+                    f"conflicting profile targets for {record.source!r} in {path.name!r}: "
+                    f"{previous.id!r} -> {previous.target!r}, {record.id!r} -> {record.target!r}"
+                )
+            overrides[record.source] = record
             if base.terms.get(record.source) != record.source:
                 records.append(record)
         base.terms.update(
             {
-                source: target
-                for source, target in overrides.items()
+                source: record.target
+                for source, record in overrides.items()
                 if base.terms.get(source) != source
             }
         )

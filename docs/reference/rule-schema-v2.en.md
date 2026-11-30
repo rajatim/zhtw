@@ -73,11 +73,17 @@ zhtw validate
 make export-check
 ```
 
-Version 4.5.0 does not automatically apply domain profiles, reorder existing rules by `priority`, activate pending or rejected rules, or change matching behavior during schema migration.
+Version 4.5.0 does not automatically apply domain profiles, reorder existing rules by `priority`, activate pending or rejected rules, or change matching behavior during schema migration. From 4.6.0, Python callers can select a profile explicitly.
 
-## Experimental Python text profiles (development preview)
+## Experimental Python text profiles
 
-Save the authoring example above as `rules.json`. In a development checkout, prepare a profile once and reuse it for multiple strings.
+Install version 4.6.0 from PyPI to try the text API.
+
+```bash
+python -m pip install zhtw==4.6.0
+```
+
+Save the JSON example above as `rules.json`. Load it once and reuse the profile for multiple strings.
 
 ```python
 from zhtw import load_profile

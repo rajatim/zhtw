@@ -112,12 +112,29 @@ def test_profile_file_validation(tmp_path):
     path.write_text('{"terms": {}}', encoding="utf-8")
     with pytest.raises(RuleCatalogError, match="schema-v2"):
         load_profile("it", rules_path=path)
-    write_rules(path, [rule("org:one"), rule("org:two", target="different")])
-    with pytest.raises(RuleCatalogError, match="conflicting profile targets"):
-        load_profile("it", rules_path=path)
     write_rules(path, [rule("org:one"), rule("org:bad", domain="unknown", source_locale="hk")])
     with pytest.raises(RuleCatalogError, match="domain"):
         load_profile("it", rules_path=path, sources=["cn"])
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_conflict_identifies_file_source_and_both_rules(tmp_path, reverse):
+    rows = [rule("org:one", target="first"), rule("org:two", target="second")]
+    path = write_rules(tmp_path / "team-it.json", rows[::-1] if reverse else rows)
+    with pytest.raises(RuleCatalogError) as exc:
+        load_profile("it", rules_path=str(path))
+    message = str(exc.value)
+    assert repr(path.name) in message and str(tmp_path) not in message
+    assert repr(SOFTWARE) in message
+    assert "'org:one' -> 'first'" in message and "'org:two' -> 'second'" in message
+
+
+def test_selected_rules_with_the_same_target_are_accepted(tmp_path):
+    path = write_rules(tmp_path / "team-it.json", [rule("org:one"), rule("org:two")])
+    profile = load_profile("it", rules_path=path)
+    result = profile.explain(SOFTWARE)
+    assert profile.convert(SOFTWARE) == result.output == "project term"
+    assert [e.rule_id for e in result.events if e.outcome == "applied"] == ["org:two"]
 
 
 @pytest.mark.parametrize(
