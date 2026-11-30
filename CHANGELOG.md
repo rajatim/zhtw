@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.6.1] - 2026-11-30
+
 ### Fixed
 - Python 自訂 profile 中的規則若對同一來源詞指定不同目標，錯誤訊息會列出檔名、來源詞、兩條規則的 ID 與各自的目標。
 
@@ -599,7 +601,8 @@ Python / Java / Rust / .NET 程式碼與 4.0.0 **完全相同**，僅為滿足 m
 - `--exclude` 排除目錄
 - 自訂詞庫支援
 
-[Unreleased]: https://github.com/rajatim/zhtw/compare/v4.6.0...HEAD
+[Unreleased]: https://github.com/rajatim/zhtw/compare/v4.6.1...HEAD
+[4.6.1]: https://github.com/rajatim/zhtw/compare/v4.6.0...v4.6.1
 [4.6.0]: https://github.com/rajatim/zhtw/compare/v4.5.0...v4.6.0
 [4.5.0]: https://github.com/rajatim/zhtw/compare/v4.4.5...v4.5.0
 [4.4.5]: https://github.com/rajatim/zhtw/compare/v4.4.4...v4.4.5

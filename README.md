@@ -155,7 +155,7 @@ Python、Java、TypeScript、Rust、WebAssembly、Go 與 C# 共用同一份版�
 | 環境 | 安裝 | 文件 |
 |---|---|---|
 | Python | `pip install zhtw` | [PyPI](https://pypi.org/project/zhtw/) |
-| Java | `com.rajatim:zhtw:4.6.0` | [Java README](sdk/java/README.md) |
+| Java | `com.rajatim:zhtw:4.6.1` | [Java README](sdk/java/README.md) |
 | TypeScript | `npm install zhtw-js` | [TypeScript README](sdk/typescript/README.md) |
 | Rust | `cargo add zhtw` | [Rust README](sdk/rust/zhtw/README.md) |
 | WebAssembly | `npm install zhtw-wasm` | [WASM README](sdk/rust/zhtw-wasm/README.md) |
@@ -187,7 +187,7 @@ jobs:
 ```yaml
 repos:
   - repo: https://github.com/rajatim/zhtw
-    rev: v4.6.0
+    rev: v4.6.1
     hooks:
       - id: zhtw-check
 ```

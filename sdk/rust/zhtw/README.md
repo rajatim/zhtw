@@ -9,7 +9,7 @@ Simplified Chinese / HK Traditional to Taiwan Traditional Chinese converter. Bui
 <!-- zhtw:disable -->
 ```toml
 [dependencies]
-zhtw = "4.6.0"
+zhtw = "4.6.1"
 ```
 <!-- zhtw:enable -->
 
