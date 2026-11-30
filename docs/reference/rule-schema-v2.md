@@ -117,3 +117,18 @@ make export-check
 - 不讓 `pending` 或 `rejected` 候選進正式轉換。
 - 不因 schema 遷移改變 leftmost-longest、identity guard、balanced 或 charmap 行為。
 - 不把資料格式遷移和詞彙文字修改混在同一個 commit。
+
+## 實驗性 Python 文字 profile（開發版預覽）
+
+將上方的規則範例存成 `rules.json`。在開發版中，建立一次 profile 後，就能重複用來轉換多段文字。
+
+```python
+from zhtw import load_profile
+
+profile = load_profile("it", rules_path="rules.json", sources=["cn"])
+assert profile.convert("软件") == "軟體"
+event = next(e for e in profile.explain("软件").events if e.outcome == "applied")
+assert event.rule_id == "team:cn:custom:software"
+```
+
+`load_profile("general")` 使用標準詞庫，不接受規則檔。其他領域需提供本機的 schema-v2 自訂規則檔。只有已核准且符合所選領域與來源語系的規則能覆寫一般內建詞條。此預覽將 `context` 與 `priority` 視為描述欄位。內建的原詞保護規則仍會保護對應文字。所選規則若將同一個來源詞對應到不同目標，載入時會回報錯誤。沒有符合的規則時會沿用基本詞庫。若修改規則檔，請再次呼叫 `load_profile` 載入。此預覽涵蓋 Python 文字 API。

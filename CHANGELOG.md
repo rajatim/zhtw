@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Python 開發版新增實驗性 `load_profile`，可用同一份自訂領域規則轉換文字並查詢命中規則。
+
 ## [4.5.0] - 2026-08-30
 
 ### Added

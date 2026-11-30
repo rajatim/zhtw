@@ -15,6 +15,7 @@ from .export import export_data, write_export
 from .json_adapter import JsonAdapterError, convert_json
 from .lookup import ConversionDetail, LookupResult, lookup_word, lookup_words
 from .matcher import Matcher
+from .profiles import TextProfile, load_profile
 
 __all__ = [
     "__version__",
@@ -34,6 +35,8 @@ __all__ = [
     "lookup_word",
     "lookup_words",
     "Matcher",
+    "TextProfile",
+    "load_profile",
     "convert_json",
     "JsonAdapterError",
 ]

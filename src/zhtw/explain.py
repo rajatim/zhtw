@@ -8,11 +8,11 @@ from typing import Any, Iterable, Optional
 
 from .converter import (
     VALID_AMBIGUITY_MODES,
-    VALID_SOURCES,
     _apply_conversion_layers,
+    _validate_sources,
     inject_protect_terms,
 )
-from .dictionary import load_dictionary_catalog
+from .dictionary import DictionaryLoadResult, load_dictionary_catalog
 from .matcher import Match, MatchDecision, Matcher
 from .rules import RuleClass, SourceLocale, TrustLevel, legacy_rule_record
 
@@ -306,10 +306,10 @@ _DEFAULT_EXPLAIN_CACHE: dict[tuple[str, ...] | None, tuple[Matcher, Optional[dic
 _DEFAULT_EXPLAIN_LOCK = threading.Lock()
 
 
-def _build_default_explainer(
+def _load_explain_dictionary(
     sources: Optional[list[str]],
-) -> tuple[Matcher, Optional[dict[int, str]]]:
-    loaded = load_dictionary_catalog(sources=sources)
+) -> tuple[DictionaryLoadResult, Optional[dict[int, str]]]:
+    loaded = load_dictionary_catalog(sources)
     terms = loaded.terms
     records = list(loaded.catalog)
     inject_protect_terms(terms, sources)
@@ -333,7 +333,7 @@ def _build_default_explainer(
         char_table = get_translate_table()
     else:
         char_table = None
-    return Matcher(terms, records), char_table
+    return DictionaryLoadResult(terms, tuple(records)), char_table
 
 
 def explain(
@@ -343,17 +343,7 @@ def explain(
 ) -> ExplainResult:
     """Convert text and return output plus minimal rule events."""
 
-    if sources is not None:
-        if not sources:
-            raise ValueError(
-                "sources must be None or a non-empty list. "
-                f"Valid sources are: {sorted(VALID_SOURCES)}"
-            )
-        invalid = sorted({source for source in sources if source not in VALID_SOURCES})
-        if invalid:
-            raise ValueError(
-                f"Invalid source(s): {invalid}. Valid sources are: {sorted(VALID_SOURCES)}"
-            )
+    _validate_sources(sources)
     if ambiguity_mode not in VALID_AMBIGUITY_MODES:
         raise ValueError(
             f"Invalid ambiguity_mode: {ambiguity_mode!r}. "
@@ -366,7 +356,8 @@ def explain(
         with _DEFAULT_EXPLAIN_LOCK:
             cached = _DEFAULT_EXPLAIN_CACHE.get(key)
             if cached is None:
-                cached = _build_default_explainer(sources)
+                loaded, char_table = _load_explain_dictionary(sources)
+                cached = (Matcher(loaded.terms, loaded.catalog), char_table)
                 _DEFAULT_EXPLAIN_CACHE[key] = cached
 
     matcher, char_table = cached

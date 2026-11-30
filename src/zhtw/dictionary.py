@@ -178,6 +178,7 @@ def _load_v2_data(
     expected_source: SourceLocale | None,
     expected_rule_class: RuleClass | None,
     allowed_sources: set[SourceLocale] | None,
+    unique_ids: bool = False,
 ) -> DictionaryLoadResult:
     unknown = set(data) - {"schema_version", "rules"}
     if unknown:
@@ -188,6 +189,8 @@ def _load_v2_data(
 
     parsed = [RuleRecord.from_mapping(value) for value in raw_records]
     records = validate_rule_catalog(parsed)
+    if unique_ids and len(records) != len(parsed):
+        raise RuleCatalogError("duplicate rule ID in profile file")
     for record in records:
         if expected_source is not None and record.source_locale is not expected_source:
             raise RuleCatalogError(
@@ -207,6 +210,27 @@ def _load_v2_data(
         if record.review_status is ReviewStatus.APPROVED
     }
     return DictionaryLoadResult(terms=terms, catalog=records)
+
+
+def load_profile_rules(
+    path: Path, domain: str, sources: list[str] | None
+) -> tuple[RuleRecord, ...]:
+    """Read approved rules from an explicitly selected schema-v2 custom file."""
+    data = _read_dictionary_file(path)
+    if _dictionary_schema_version(data) != 2:
+        raise RuleCatalogError("profile rules require a schema-v2 file")
+    loaded = _load_v2_data(
+        data,
+        expected_source=None,
+        expected_rule_class=RuleClass.CUSTOM,
+        allowed_sources=None if sources is None else {SourceLocale(value) for value in sources},
+        unique_ids=True,
+    )
+    return tuple(
+        record
+        for record in loaded.catalog
+        if record.domain == domain and record.review_status is ReviewStatus.APPROVED
+    )
 
 
 def load_rule_file(

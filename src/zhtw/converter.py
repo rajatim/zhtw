@@ -576,6 +576,20 @@ _DEFAULT_CONVERT_CACHE: dict = {}
 _DEFAULT_CONVERT_LOCK = threading.Lock()
 
 
+def _validate_sources(sources: Optional[List[str]]) -> None:
+    if sources is not None:
+        if not sources:
+            raise ValueError(
+                "sources must be None or a non-empty list. "
+                f"Valid sources are: {sorted(VALID_SOURCES)}"
+            )
+        invalid = sorted({s for s in sources if s not in VALID_SOURCES})
+        if invalid:
+            raise ValueError(
+                f"Invalid source(s): {invalid}. Valid sources are: {sorted(VALID_SOURCES)}"
+            )
+
+
 def convert(text: str, sources: Optional[List[str]] = None, ambiguity_mode: str = "strict") -> str:
     """Convert Simplified/HK Traditional Chinese to Taiwan Traditional Chinese.
 
@@ -632,18 +646,7 @@ def convert(text: str, sources: Optional[List[str]] = None, ambiguity_mode: str 
 
         :class:`zhtw.Matcher` — reusable matcher for custom pipelines.
     """
-    if sources is not None:
-        if not sources:
-            raise ValueError(
-                "sources must be None or a non-empty list. "
-                f"Valid sources are: {sorted(VALID_SOURCES)}"
-            )
-        invalid = sorted({s for s in sources if s not in VALID_SOURCES})
-        if invalid:
-            raise ValueError(
-                f"Invalid source(s): {invalid}. Valid sources are: {sorted(VALID_SOURCES)}"
-            )
-
+    _validate_sources(sources)
     if ambiguity_mode not in VALID_AMBIGUITY_MODES:
         raise ValueError(
             f"Invalid ambiguity_mode: {ambiguity_mode!r}. "

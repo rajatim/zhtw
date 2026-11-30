@@ -74,3 +74,18 @@ make export-check
 ```
 
 Version 4.5.0 does not automatically apply domain profiles, reorder existing rules by `priority`, activate pending or rejected rules, or change matching behavior during schema migration.
+
+## Experimental Python text profiles (development preview)
+
+Save the authoring example above as `rules.json`. In a development checkout, prepare a profile once and reuse it for multiple strings.
+
+```python
+from zhtw import load_profile
+
+profile = load_profile("it", rules_path="rules.json", sources=["cn"])
+assert profile.convert("软件") == "軟體"
+event = next(e for e in profile.explain("软件").events if e.outcome == "applied")
+assert event.rule_id == "team:cn:custom:software"
+```
+
+`load_profile("general")` uses the standard dictionaries and takes no file. Other domains require a local schema-v2 custom file. Only approved records matching the selected domain and locales can override ordinary built-in terms. The preview treats `context` and `priority` as descriptive fields. Built-in identity guards still protect their text. Conflicting targets for the same selected source raise an error. With no matching rules the profile uses the base dictionaries. Open the file again with `load_profile` to pick up edits. This preview covers the Python text API.
