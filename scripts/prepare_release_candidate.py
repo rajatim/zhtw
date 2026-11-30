@@ -36,6 +36,33 @@ def update_compare_links(text: str, version: str) -> str:
     return text
 
 
+def current_release_pages(version: str, release_date: str) -> dict[Path, str]:
+    """Prepare both public version lines before writing candidate files."""
+    tag_url = f"https://github.com/rajatim/zhtw/releases/tag/v{version}"
+    pages = {}
+    for filename, prefix, summary in (
+        (
+            "current.md",
+            "目前版本：",
+            f"**{version}**（{release_date}）。[版本說明]({tag_url})",
+        ),
+        (
+            "current.en.md",
+            "Current version: ",
+            f"**{version}** ({release_date}). [Release notes]({tag_url})",
+        ),
+    ):
+        path = Path("docs/releases") / filename
+        original = path.read_text(encoding="utf-8")
+        updated, count = re.subn(
+            rf"^{re.escape(prefix)}[^\n]*$", prefix + summary, original, flags=re.MULTILINE
+        )
+        if count != 1:
+            raise SystemExit(f"{path} needs exactly one current-version line")
+        pages[path] = updated
+    return pages
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", required=True)
@@ -74,7 +101,6 @@ def main() -> None:
         text = text.replace(marker, f"{marker}\n{heading}\n", 1)
 
     text = update_compare_links(text, args.version)
-    changelog.write_text(text, encoding="utf-8")
 
     notes_match = re.search(
         rf"^## \[{re.escape(args.version)}\](?: - [^\n]*)?\n(?P<body>.*?)(?=^## \[|\Z)",
@@ -83,6 +109,10 @@ def main() -> None:
     )
     if not notes_match or not notes_match.group("body").strip():
         raise SystemExit(f"CHANGELOG section {args.version} is empty")
+    pages = current_release_pages(args.version, args.date)
+    changelog.write_text(text, encoding="utf-8")
+    for path, contents in pages.items():
+        path.write_text(contents, encoding="utf-8")
     args.notes_output.parent.mkdir(parents=True, exist_ok=True)
     args.notes_output.write_text(notes_match.group("body").strip() + "\n", encoding="utf-8")
 

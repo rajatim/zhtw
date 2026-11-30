@@ -47,3 +47,7 @@ Release readiness includes clearing blocking dependency alerts, checking every p
 A domain field on an existing rule is descriptive. Only a separate file explicitly selected by the caller can change profile output. Build each profile once from its inputs and keep its rules out of the default caches. Preserve existing locale selection, character conversion, identity guards, and rule ordering. Test dependency upgrades on the supported runtimes. If an upgrade requires a higher minimum runtime, record the constraint before changing compatibility.
 
 The change affects the Python text API, tests, dependency files, and the paired reference pages. Revert the feature and dependency commits independently if either introduces a regression. Production publication and changes to the shared release service have separate approval steps.
+
+## Follow-up from the first candidate build
+
+The candidate reached the public documentation check with updated package versions and an older current-version page. Fix candidate preparation so it writes the selected version, release date, and tag link into both languages. Keep named historical highlights and the previous published version on development main. Verify both pages, a repeated run, and a damaged header before retrying the non-publishing build. Reverting this fix restores the earlier candidate preparation behavior.

@@ -1069,6 +1069,13 @@ def test_version_bump_is_portable(tmp_path: Path) -> None:
 
 
 def test_release_candidate_keeps_unreleased_notes(tmp_path: Path) -> None:
+    pages = tmp_path / "docs/releases"
+    pages.mkdir(parents=True)
+    originals = {}
+    for name in ("current.md", "current.en.md"):
+        path = pages / name
+        shutil.copy2(ROOT / "docs/releases" / name, path)
+        originals[name] = path.read_text(encoding="utf-8")
     (tmp_path / "CHANGELOG.md").write_text(
         "# Changelog\n\n"
         "## [Unreleased]\n\n"
@@ -1095,6 +1102,11 @@ def test_release_candidate_keeps_unreleased_notes(tmp_path: Path) -> None:
         check=True,
     )
     assert "Candidate fixture note." in notes.read_text(encoding="utf-8")
+    prepared_pages = {name: (pages / name).read_text(encoding="utf-8") for name in originals}
+    for name, content in prepared_pages.items():
+        assert "**9.8.7**" in content and "2026-08-09" in content
+        assert "https://github.com/rajatim/zhtw/releases/tag/v9.8.7" in content
+        assert content.split("\n", 3)[-1] == originals[name].split("\n", 3)[-1]
     promoted = (tmp_path / "CHANGELOG.md").read_text(encoding="utf-8")
     assert "## [9.8.7] - 2026-08-09" in promoted
     assert "[Unreleased]: https://github.com/rajatim/zhtw/compare/v9.8.7...HEAD" in promoted
@@ -1115,6 +1127,38 @@ def test_release_candidate_keeps_unreleased_notes(tmp_path: Path) -> None:
         check=True,
     )
     assert (tmp_path / "CHANGELOG.md").read_text(encoding="utf-8") == promoted
+    for name, content in prepared_pages.items():
+        assert (pages / name).read_text(encoding="utf-8") == content
+
+
+def test_candidate_rejects_damaged_release_page_before_writing(tmp_path: Path) -> None:
+    pages = tmp_path / "docs/releases"
+    pages.mkdir(parents=True)
+    for name in ("current.md", "current.en.md"):
+        shutil.copy2(ROOT / "docs/releases" / name, pages / name)
+    (pages / "current.en.md").write_text("# Missing version field\n", encoding="utf-8")
+    changelog = tmp_path / "CHANGELOG.md"
+    changelog.write_text("## [Unreleased]\n\n- Change.\n\n## [1.0.0] - 2026-01-01\n")
+    original = changelog.read_bytes()
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts/prepare_release_candidate.py"),
+            "--version",
+            "1.1.0",
+            "--date",
+            "2026-11-30",
+            "--notes-output",
+            "notes.md",
+        ],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode and "exactly one current-version line" in result.stderr
+    assert changelog.read_bytes() == original
+    assert (pages / "current.md").read_bytes() == (ROOT / "docs/releases/current.md").read_bytes()
+    assert not (tmp_path / "notes.md").exists()
 
 
 def test_version_bump_refreshes_local_benchmark_lock(tmp_path: Path) -> None:

@@ -1,6 +1,6 @@
 # Current version
 
-Current version: **4.5.0** (2026-08-30).
+Current version: **4.5.0** (2026-08-30). [Release notes](https://github.com/rajatim/zhtw/releases/tag/v4.5.0)
 
 ## 4.5.0 highlights
 
