@@ -7,15 +7,26 @@ import pytest
 
 from zhtw.converter import convert
 
-CONFORMANCE = json.loads(
-    (Path(__file__).parents[1] / "sdk" / "data" / "conformance-v1.json").read_text("utf-8")
-)
+ROOT = Path(__file__).resolve().parents[1]
+CONFORMANCE = json.loads((ROOT / "sdk/data/conformance-v1.json").read_text("utf-8"))
 
 
 def test_conformance_schema():
     assert CONFORMANCE["schema_version"] == 1
     for case in CONFORMANCE["convert"]:
         assert isinstance(case.get("repeat_stable", False), bool), case["id"]
+
+
+def test_shared_regressions_keep_approved_text_and_repeat_check():
+    regression = json.loads((ROOT / "benchmarks/accuracy/regression-v1.json").read_text("utf-8"))
+    approved = {row["id"]: row for row in regression["cases"]}
+    shared = [case for case in CONFORMANCE["convert"] if case["id"] in approved]
+    assert shared
+    for case in shared:
+        case_id = case["id"]
+        assert case["input"] == approved[case_id]["input"], case_id
+        assert case["expected"] == approved[case_id]["expected"], case_id
+        assert case.get("repeat_stable") is True, case_id
 
 
 @pytest.mark.parametrize("case", CONFORMANCE["convert"], ids=lambda case: case["id"])
