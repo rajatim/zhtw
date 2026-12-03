@@ -84,7 +84,7 @@ interface JsonAdapterGolden {
 const golden = JSON.parse(readFileSync(GOLDEN_FILE, 'utf-8')) as GoldenFile;
 const conformance = JSON.parse(readFileSync(CONFORMANCE_FILE, 'utf-8')) as {
   schema_version: number;
-  convert: Array<GoldenConvertCase & { id: string }>;
+  convert: Array<GoldenConvertCase & { id: string; repeat_stable?: boolean }>;
 };
 const jsonAdapter = JSON.parse(
   readFileSync(JSON_ADAPTER_FILE, 'utf-8'),
@@ -107,7 +107,11 @@ describe('conformance-v1.json — independently approved cases', () => {
   for (const tc of conformance.convert) {
     it(tc.id, () => {
       const conv = createConverter(data, { sources: tc.sources });
-      expect(conv.convert(tc.input)).toBe(tc.expected);
+      const first = conv.convert(tc.input);
+      expect(first).toBe(tc.expected);
+      if (tc.repeat_stable) {
+        expect(conv.convert(first), `${tc.id} second pass`).toBe(first);
+      }
     });
   }
 });

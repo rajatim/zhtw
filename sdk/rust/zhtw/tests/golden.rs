@@ -61,6 +61,8 @@ struct ConvertCase {
     sources: Vec<String>,
     expected: String,
     #[serde(default)]
+    repeat_stable: bool,
+    #[serde(default)]
     custom_dict: Option<HashMap<String, String>>,
     #[serde(default)]
     ambiguity_mode: Option<String>,
@@ -111,12 +113,16 @@ fn approved_conformance() {
     let fixture: GoldenFile = serde_json::from_str(CONFORMANCE_JSON).unwrap();
     for case in &fixture.convert {
         let conv = build_converter(&case.sources, None, case.ambiguity_mode.as_deref());
-        assert_eq!(
-            conv.convert(&case.input),
-            case.expected,
-            "conformance case {}",
-            case.id.as_deref().unwrap_or("unknown")
-        );
+        let id = case.id.as_deref().unwrap_or("unknown");
+        let first = conv.convert(&case.input);
+        assert_eq!(first, case.expected, "conformance case {id}");
+        if case.repeat_stable {
+            assert_eq!(
+                conv.convert(&first),
+                first,
+                "conformance case {id} second pass"
+            );
+        }
     }
 }
 

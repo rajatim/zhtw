@@ -1,75 +1,87 @@
 {
   "schema_version": 1,
-  "description": "Maintainer-approved cross-SDK conversion cases from regression-v1 and standalone regressions. This file is independent of zhtw export.",
+  "description": "Maintainer-approved cross-SDK conversion cases from regression-v1 and standalone regressions. This file is independent of zhtw export. Set repeat_stable to true to require the same output on a second conversion with the same settings.",
   "convert": [
     {
       "id": "document-context/consult",
+      "repeat_stable": true,
       "input": "请参阅配置文档。",
       "sources": ["cn", "hk"],
       "expected": "請參閱設定文件。"
     },
     {
       "id": "document-context/consult-without-prefix",
+      "repeat_stable": true,
       "input": "参阅配置文档了解详情。",
       "sources": ["cn"],
       "expected": "參閱設定文件瞭解詳情。"
     },
     {
       "id": "document-context/read",
+      "repeat_stable": true,
       "input": "请阅读配置文档，了解各项设置。",
       "sources": ["cn"],
       "expected": "請閱讀設定文件，瞭解各項設定。"
     },
     {
       "id": "document-context/save-before-closing",
+      "repeat_stable": true,
       "input": "请先保存文档，然后关闭窗口。",
       "sources": ["cn", "hk"],
       "expected": "請先儲存文件，然後關閉視窗。"
     },
     {
       "id": "document-context/save-ascii-comma",
+      "repeat_stable": true,
       "input": "保存文档,然后关闭窗口。",
       "sources": ["cn"],
       "expected": "儲存文件,然後關閉視窗。"
     },
     {
       "id": "document-context/close-after-saving",
+      "repeat_stable": true,
       "input": "请保存文档后关闭窗口。",
       "sources": ["cn"],
       "expected": "請儲存文件後關閉視窗。"
     },
     {
       "id": "document-context/archive-original",
+      "repeat_stable": true,
       "input": "长期保存文档原件。",
       "sources": ["cn", "hk"],
       "expected": "長期保存文件原件。"
     },
     {
       "id": "document-context/keep-paper-original",
+      "repeat_stable": true,
       "input": "请先保存文档的纸质原件。",
       "sources": ["cn"],
       "expected": "請先保存文件的紙本原件。"
     },
     {
       "id": "document-context/archive-original-repeat",
+      "repeat_stable": true,
       "input": "長期保存文件原件。",
       "sources": ["cn"],
       "expected": "長期保存文件原件。"
     },
     {
       "id": "document-context/paper-original-repeat",
+      "repeat_stable": true,
       "input": "請先保存文件的紙本原件。",
       "sources": ["cn", "hk"],
       "expected": "請先保存文件的紙本原件。"
     },
     {
       "id": "document-control/open-configuration-file",
+      "repeat_stable": true,
       "input": "请打开配置文件。",
       "sources": ["cn", "hk"],
       "expected": "請打開設定檔。"
     },
     {
       "id": "document-control/read-configuration-file",
+      "repeat_stable": true,
       "input": "请阅读配置文件的内容。",
       "sources": ["cn"],
       "expected": "請閱讀設定檔的內容。"
@@ -82,48 +94,56 @@
     },
     {
       "id": "document-control/other-noun",
+      "repeat_stable": true,
       "input": "文档管理",
       "sources": ["cn"],
       "expected": "文件管理"
     },
     {
       "id": "document-control/hk-only",
+      "repeat_stable": true,
       "input": "请参阅配置文档。长期保存文档原件。",
       "sources": ["hk"],
       "expected": "请参阅配置文档。长期保存文档原件。"
     },
     {
       "id": "return-boundary/software",
+      "repeat_stable": true,
       "input": "返回软件",
       "sources": ["cn"],
       "expected": "返回軟體"
     },
     {
       "id": "return-boundary/folder",
+      "repeat_stable": true,
       "input": "返回文件夹",
       "sources": ["cn", "hk"],
       "expected": "返回資料夾"
     },
     {
       "id": "return-boundary/document",
+      "repeat_stable": true,
       "input": "返回文档",
       "sources": ["cn"],
       "expected": "返回文件"
     },
     {
       "id": "return-boundary/longer-and-adjacent-terms",
+      "repeat_stable": true,
       "input": "返回值、接口返回、返回回复列表、返回回收站",
       "sources": ["cn", "hk"],
       "expected": "回傳值、介面回傳、返回回覆清單、返回資源回收桶"
     },
     {
       "id": "return-boundary/ordinary-uses",
+      "repeat_stable": true,
       "input": "股价回软；这是一首回文诗。",
       "sources": ["cn"],
       "expected": "股價回軟；這是一首迴文詩。"
     },
     {
       "id": "return-boundary/hk-only",
+      "repeat_stable": true,
       "input": "返回软件",
       "sources": ["hk"],
       "expected": "返回软件"

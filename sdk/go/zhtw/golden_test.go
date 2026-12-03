@@ -50,6 +50,7 @@ type goldenConvert struct {
 	Input         string   `json:"input"`
 	Sources       []string `json:"sources"`
 	Expected      string   `json:"expected"`
+	RepeatStable  bool     `json:"repeat_stable,omitempty"`
 	AmbiguityMode string   `json:"ambiguity_mode,omitempty"`
 }
 
@@ -64,8 +65,14 @@ func TestApprovedConformance(t *testing.T) {
 	}
 	for _, tc := range fixture.Convert {
 		conv := buildGoldenConverter(t, tc.Sources, tc.AmbiguityMode)
-		if got := conv.Convert(tc.Input); got != tc.Expected {
-			t.Errorf("conformance %s: got %q, want %q", tc.ID, got, tc.Expected)
+		first := conv.Convert(tc.Input)
+		if first != tc.Expected {
+			t.Errorf("conformance %s: got %q, want %q", tc.ID, first, tc.Expected)
+		}
+		if tc.RepeatStable {
+			if second := conv.Convert(first); second != first {
+				t.Errorf("conformance %s second pass: got %q, want %q", tc.ID, second, first)
+			}
 		}
 	}
 }

@@ -50,7 +50,11 @@ class GoldenTest {
         for (Map<String, Object> c : cases) {
             tests.add(DynamicTest.dynamicTest((String) c.get("id"), () -> {
                 ZhtwConverter conv = converterFor((List<String>) c.get("sources"), null);
-                assertEquals(c.get("expected"), conv.convert((String) c.get("input")));
+                String first = conv.convert((String) c.get("input"));
+                assertEquals(c.get("expected"), first);
+                if (Boolean.TRUE.equals(c.get("repeat_stable"))) {
+                    assertEquals(first, conv.convert(first), c.get("id") + " second pass");
+                }
             }));
         }
         return tests;

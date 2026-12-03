@@ -32,8 +32,14 @@ namespace Zhtw.Tests
             foreach (var tc in _conformance.RootElement.GetProperty("convert").EnumerateArray())
             {
                 var conv = BuildConverter(tc);
-                Assert.Equal(tc.GetProperty("expected").GetString(),
-                    conv.Convert(tc.GetProperty("input").GetString()));
+                var first = conv.Convert(tc.GetProperty("input").GetString());
+                Assert.Equal(tc.GetProperty("expected").GetString(), first);
+                if (tc.TryGetProperty("repeat_stable", out var repeat) && repeat.GetBoolean())
+                {
+                    var second = conv.Convert(first);
+                    Assert.True(second == first,
+                        $"{tc.GetProperty("id").GetString()} second pass: expected '{first}', got '{second}'");
+                }
             }
         }
 

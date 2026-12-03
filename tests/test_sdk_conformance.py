@@ -12,13 +12,18 @@ CONFORMANCE = json.loads(
 )
 
 
-def test_conformance_schema_version():
+def test_conformance_schema():
     assert CONFORMANCE["schema_version"] == 1
+    for case in CONFORMANCE["convert"]:
+        assert isinstance(case.get("repeat_stable", False), bool), case["id"]
 
 
 @pytest.mark.parametrize("case", CONFORMANCE["convert"], ids=lambda case: case["id"])
 def test_approved_sdk_conformance(case):
-    assert convert(case["input"], sources=case["sources"]) == case["expected"]
+    first = convert(case["input"], sources=case["sources"])
+    assert first == case["expected"]
+    if case.get("repeat_stable", False):
+        assert convert(first, sources=case["sources"]) == first, f"{case['id']} second pass"
 
 
 @pytest.mark.parametrize("mode", ["strict", "balanced"])
