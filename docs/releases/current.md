@@ -2,6 +2,10 @@
 
 目前版本：**4.6.1**（2026-11-30）。[版本說明](https://github.com/rajatim/zhtw/releases/tag/v4.6.1)
 
+## 4.6.1 重點
+
+Python 的 `load_profile` 從 4.6.0 起就能載入自訂規則檔。如果兩條選用的規則對同一個來源詞指定不同目標，4.6.1 會在錯誤訊息中列出檔名、來源詞，以及每條規則的 ID 和目標詞。[自訂規則範例](../reference/rule-schema-v2.md)
+
 ## 4.5.0 重點
 
 - 新增明確啟用的 JSON string value adapter，保留 object key、結構與未改內容。

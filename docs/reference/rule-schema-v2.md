@@ -120,10 +120,10 @@ make export-check
 
 ## 實驗性 Python 文字 profile
 
-從 PyPI 安裝 4.6.0，即可試用文字 API。
+Python 文字 profile 從 4.6.0 起提供。安裝 4.6.1 即可試用下方範例，也能在規則衝突時看到檔名、來源詞，以及兩條規則各自的 ID 和目標詞。
 
 ```bash
-python -m pip install zhtw==4.6.0
+python -m pip install zhtw==4.6.1
 ```
 
 將上方的 JSON 範例存成 `rules.json`，載入一次即可用同一個 profile 處理多段文字。

@@ -2,6 +2,10 @@
 
 Current version: **4.6.1** (2026-11-30). [Release notes](https://github.com/rajatim/zhtw/releases/tag/v4.6.1)
 
+## 4.6.1 highlights
+
+Python's `load_profile` has supported custom rule files since 4.6.0. If two selected rules give different targets for the same source term, 4.6.1 reports the filename, the source term, and each rule ID with its target. [Custom rule example](../reference/rule-schema-v2.en.md)
+
 ## 4.5.0 highlights
 
 - Added an explicitly enabled JSON string-value adapter that preserves object keys, structure, and unchanged content.

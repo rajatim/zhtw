@@ -77,10 +77,10 @@ Version 4.5.0 does not automatically apply domain profiles, reorder existing rul
 
 ## Experimental Python text profiles
 
-Install version 4.6.0 from PyPI to try the text API.
+Python text profiles first shipped in 4.6.0. Install 4.6.1 to try the example below. If two selected rules conflict, the error shows the filename, the source term, and each rule ID with its target.
 
 ```bash
-python -m pip install zhtw==4.6.0
+python -m pip install zhtw==4.6.1
 ```
 
 Save the JSON example above as `rules.json`. Load it once and reuse the profile for multiple strings.
