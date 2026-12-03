@@ -19,3 +19,17 @@ def test_conformance_schema_version():
 @pytest.mark.parametrize("case", CONFORMANCE["convert"], ids=lambda case: case["id"])
 def test_approved_sdk_conformance(case):
     assert convert(case["input"], sources=case["sources"]) == case["expected"]
+
+
+@pytest.mark.parametrize("mode", ["strict", "balanced"])
+@pytest.mark.parametrize("sources", [["cn"], ["cn", "hk"], ["hk"]])
+@pytest.mark.parametrize(
+    "case",
+    [case for case in CONFORMANCE["convert"] if case["id"].startswith("document-context/")],
+    ids=lambda case: case["id"],
+)
+def test_document_context_survives_another_pass(case, sources, mode):
+    expected = case["expected"] if "cn" in sources else case["input"]
+    first = convert(case["input"], sources=sources, ambiguity_mode=mode)
+    assert first == expected
+    assert convert(first, sources=sources, ambiguity_mode=mode) == first

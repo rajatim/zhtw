@@ -42,9 +42,23 @@ def _assert_count_and_digest(value: Any, expected: dict[str, Any]) -> None:
 
 
 def _v445_cn_terms(current: dict[str, str]) -> dict[str, str]:
-    """Check the approved addition before comparing all older entries."""
+    """Check each approved addition before comparing all older entries."""
+    additions = {
+        "返回": "返回",
+        "请参阅配置文档": "請參閱設定文件",
+        "参阅配置文档": "參閱設定文件",
+        "阅读配置文档": "閱讀設定文件",
+        "保存文档，然后关闭窗口": "儲存文件，然後關閉視窗",
+        "保存文档,然后关闭窗口": "儲存文件,然後關閉視窗",
+        "保存文档后关闭窗口": "儲存文件後關閉視窗",
+        "长期保存文档原件": "長期保存文件原件",
+        "保存文档的纸质原件": "保存文件的紙本原件",
+        "長期保存文件原件": "長期保存文件原件",
+        "保存文件的紙本原件": "保存文件的紙本原件",
+    }
     terms = current.copy()
-    assert terms.pop("返回") == "返回"
+    for source, expected in additions.items():
+        assert terms.pop(source) == expected
     return terms
 
 
