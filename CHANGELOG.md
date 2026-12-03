@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- 修正簡體中文「返回」和後方詞語被錯誤斷詞的問題，例如 `返回文件夹` 現在會一次轉成「返回資料夾」。
+
 ## [4.6.1] - 2026-11-30
 
 ### Fixed

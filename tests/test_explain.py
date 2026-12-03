@@ -35,6 +35,16 @@ def test_explain_output_matches_public_convert_for_shared_golden_cases() -> None
         )
 
 
+@pytest.mark.parametrize("noun", ["软件", "文件夹", "文档"])
+def test_return_guard_preserves_the_following_noun(noun: str) -> None:
+    result = explain("返回" + noun)
+    outcomes = {(event.source, event.outcome) for event in result.events}
+    assert ("返回", "protected") in outcomes
+    assert ("回" + noun[0], "skipped") in outcomes
+    assert (noun, "applied") in outcomes
+    assert convert(result.output) == result.output
+
+
 def test_term_char_and_overlap_events_share_the_production_scan() -> None:
     matcher = Matcher({"应用": "應用", "用于": "用於"})
     original_automaton = matcher.automaton

@@ -41,12 +41,19 @@ def _assert_count_and_digest(value: Any, expected: dict[str, Any]) -> None:
     assert _canonical_sha256(value) == expected["sha256"]
 
 
+def _v445_cn_terms(current: dict[str, str]) -> dict[str, str]:
+    """Check the approved addition before comparing all older entries."""
+    terms = current.copy()
+    assert terms.pop("返回") == "返回"
+    return terms
+
+
 def test_effective_term_maps_match_v445() -> None:
     baseline = _load_json(BASELINE_PATH)["effective_terms"]
 
-    _assert_count_and_digest(load_directory(DATA_DIR / "cn"), baseline["cn"])
+    _assert_count_and_digest(_v445_cn_terms(load_directory(DATA_DIR / "cn")), baseline["cn"])
     _assert_count_and_digest(load_directory(DATA_DIR / "hk"), baseline["hk"])
-    _assert_count_and_digest(load_dictionary(), baseline["cn_then_hk"])
+    _assert_count_and_digest(_v445_cn_terms(load_dictionary()), baseline["cn_then_hk"])
 
 
 def test_charmap_layers_match_v445() -> None:
@@ -67,6 +74,7 @@ def test_charmap_layers_match_v445() -> None:
 def test_exported_effective_data_matches_v445() -> None:
     baseline = _load_json(BASELINE_PATH)["shared_data"]
     exported = export_data()
+    exported["terms"]["cn"] = _v445_cn_terms(exported["terms"]["cn"])
 
     assert sum(len(values) for values in exported["terms"].values()) == baseline["terms_count"]
     assert _canonical_sha256(exported["terms"]) == baseline["terms_sha256"]
@@ -76,6 +84,7 @@ def test_exported_effective_data_matches_v445() -> None:
 def test_tracked_shared_data_preserves_v445_effective_content() -> None:
     baseline = _load_json(BASELINE_PATH)["shared_data"]
     shared = _load_json(SHARED_DATA_PATH)
+    shared["terms"]["cn"] = _v445_cn_terms(shared["terms"]["cn"])
 
     assert _canonical_sha256(shared["terms"]) == baseline["terms_sha256"]
     assert _canonical_sha256(shared["charmap"]) == baseline["charmap_sha256"]
