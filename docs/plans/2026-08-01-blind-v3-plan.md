@@ -148,3 +148,19 @@ The first private collection batch contains 24 candidate sentences from the Simp
 | SHA-256 of the private input batch | `22c0f90a18152871d7a2c618455fec253dd7d1fc505fc6caa96f025cfbf5cd1b` |
 
 The source does not appear in the recorded Blind-v1 or Blind-v2 sources. We checked the 24 sentences against each other, 1,008 Blind-v1 inputs, all 5,896 Blind-v2 candidates and its 1,960 frozen inputs, 1,251 public regression cases, 66 public benchmark datasets, the pinned public corpus, shared SDK fixtures and the dictionary's source and target text. No exact or near duplicates met the existing check's threshold of 0.85 Jaccard similarity on sets of five consecutive characters. Repeating collection from the same source bytes reproduced the batch checksum. Collection and duplicate checks used no converter output for the new sentences.
+
+## Home cooking source pilot, 2026-12-05
+
+The second batch adds 24 Simplified Chinese cooking instructions from 24 different recipes in HowToCook’s vegetable dish category. Together with the 24 ECharts documentation sentences, the private pool now holds 48 candidates. Recipe instructions cover one kind of everyday writing. Casual conversation still needs its own source.
+
+| Source record | Value |
+| --- | --- |
+| Source and attribution | [HowToCook contributors](https://github.com/Anduin2017/HowToCook/tree/58c1b9af7900a9489c340bca39ef94a9a62314b1) |
+| Source class and license | Public-domain dedication under [the Unlicense](https://github.com/Anduin2017/HowToCook/blob/58c1b9af7900a9489c340bca39ef94a9a62314b1/LICENSE) |
+| Revision and retrieval date | `58c1b9af7900a9489c340bca39ef94a9a62314b1`, retrieved 2026-12-05 |
+| Preparation | Selected cooking steps from recipe method sections, removed list markers and normalized Unicode and whitespace. Excluded four recipe pages during the source and credit check. |
+| SHA-256 of the private source record | `eb7d597e549a0b9945386a11176b6348ec338c8723bee1bbaddf7706acfaf950` |
+| SHA-256 of the second batch | `10a4565e8b0fbfcd22e842a8118d5fa29038d7e702f5d9c83ec911c6070641ed` |
+| SHA-256 of the combined pool | `30b491d48cfb81078c40d3f1f9840244365892ace68f2dbc8d62aeffaaa31df0` |
+
+HowToCook does not appear in the recorded sources from the first two blind benchmarks. All 48 candidates passed the exact and near-duplicate checks against each other and 972 pinned public reference files. The checks used the same similarity threshold of 0.85. Each new entry matched its original recipe line after normalization and removal of the list marker. An offline rerun reproduced both batches and the combined pool. The cases await annotation and formal evaluation.
