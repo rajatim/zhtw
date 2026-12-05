@@ -164,3 +164,19 @@ The second batch adds 24 Simplified Chinese cooking instructions from 24 differe
 | SHA-256 of the combined pool | `30b491d48cfb81078c40d3f1f9840244365892ace68f2dbc8d62aeffaaa31df0` |
 
 HowToCook does not appear in the recorded sources from the first two blind benchmarks. All 48 candidates passed the exact and near-duplicate checks against each other and 972 pinned public reference files. The checks used the same similarity threshold of 0.85. Each new entry matched its original recipe line after normalization and removal of the list marker. An offline rerun reproduced both batches and the combined pool. The cases await annotation and formal evaluation.
+
+## Everyday dialogue source pilot, 2026-12-05
+
+The third batch adds 24 question-and-answer exchanges from 24 different conversations in CrossWOZ. Eight cover metro stations, eight cover restaurant opening hours and eight cover prices. Each exchange counts as one input, bringing the private pool from 48 to 72 candidates. CrossWOZ participants played the roles of a user and a service agent, so this batch covers everyday service requests. [CrossWOZ study](https://aclanthology.org/2020.tacl-1.19/)
+
+| Source record | Value |
+| --- | --- |
+| Source and attribution | [CrossWOZ by Qi Zhu, Kaili Huang, Zheng Zhang, Xiaoyan Zhu and Minlie Huang](https://github.com/thu-coai/CrossWOZ/tree/df82c9fdff91b9b130f2d6b89110d3870ba6260e) |
+| Source class and license | Permissive license, [Apache License 2.0](https://github.com/thu-coai/CrossWOZ/blob/df82c9fdff91b9b130f2d6b89110d3870ba6260e/LICENSE) |
+| Revision and retrieval date | `df82c9fdff91b9b130f2d6b89110d3870ba6260e`, retrieved 2026-12-05 |
+| Preparation | Kept a user question and its immediately following reply on separate lines. Checked their roles, the requested topic and the reply against the original turns. Normalized Unicode and whitespace within each turn. |
+| SHA-256 of the private source record | `f4d9a15fe4bf8b3108fae2bdfb7503fbbcd4d9362f9bdd8b667c4b0551a6021b` |
+| SHA-256 of the third batch | `a42b58063f8fa5ed6314b6d2950561c8e765f641e808939291f659a25c9c2b17` |
+| SHA-256 of the combined pool | `ac7b0069c147d7053e42d7e95e33300066f7ca81883ea9e9eb55dbb8504edd46` |
+
+CrossWOZ did not appear in the recorded sources for Blind-v1 or Blind-v2. We checked each complete exchange and each individual turn against the other cases in the pool and 972 pinned reference files. We found no exact matches or near duplicates at the existing 0.85 similarity threshold. An offline rerun reproduced the batch and combined pool, including the original 48 entries in order. Annotation and formal scoring are still pending.
