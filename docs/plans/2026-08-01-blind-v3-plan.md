@@ -133,3 +133,18 @@ claim.
 8. Publish the aggregate report and update product claims.
 
 Blind-v3 work must not start by copying the public Blind-v2 candidate pool.
+
+## First source pilot, 2026-12-05
+
+The first private collection batch contains 24 candidate sentences from the Simplified Chinese Apache ECharts Handbook. The handbook covers technical documentation. Other domains still need separate sources. These sentences have not been annotated, frozen for evaluation, or scored.
+
+| Source record | Value |
+| --- | --- |
+| Source and attribution | [Apache ECharts Handbook contributors, The Apache Software Foundation](https://github.com/apache/echarts-handbook/tree/27e5d82c72bfe0ee5ec6e1cb9c3cee8971f9da50) |
+| Source class and license | Permissive license, [Apache License 2.0](https://github.com/apache/echarts-handbook/blob/27e5d82c72bfe0ee5ec6e1cb9c3cee8971f9da50/LICENSE) |
+| Revision and retrieval date | `27e5d82c72bfe0ee5ec6e1cb9c3cee8971f9da50`, retrieved 2026-12-05 |
+| Preparation | Selected complete prose sentences and normalized Unicode and whitespace. The private source record retains the original files, license and checksums. |
+| SHA-256 of the private source record | `315657f9dc5c2d6a3c9ddf36dea0db73b74c4d243abc9330fac1b283bb5aabb9` |
+| SHA-256 of the private input batch | `22c0f90a18152871d7a2c618455fec253dd7d1fc505fc6caa96f025cfbf5cd1b` |
+
+The source does not appear in the recorded Blind-v1 or Blind-v2 sources. We checked the 24 sentences against each other, 1,008 Blind-v1 inputs, all 5,896 Blind-v2 candidates and its 1,960 frozen inputs, 1,251 public regression cases, 66 public benchmark datasets, the pinned public corpus, shared SDK fixtures and the dictionary's source and target text. No exact or near duplicates met the existing check's threshold of 0.85 Jaccard similarity on sets of five consecutive characters. Repeating collection from the same source bytes reproduced the batch checksum. Collection and duplicate checks used no converter output for the new sentences.
