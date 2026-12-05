@@ -180,3 +180,19 @@ The third batch adds 24 question-and-answer exchanges from 24 different conversa
 | SHA-256 of the combined pool | `ac7b0069c147d7053e42d7e95e33300066f7ca81883ea9e9eb55dbb8504edd46` |
 
 CrossWOZ did not appear in the recorded sources for Blind-v1 or Blind-v2. We checked each complete exchange and each individual turn against the other cases in the pool and 972 pinned reference files. We found no exact matches or near duplicates at the existing 0.85 similarity threshold. An offline rerun reproduced the batch and combined pool, including the original 48 entries in order. Annotation and formal scoring are still pending.
+
+## Editor interface source pilot, 2026-12-05
+
+The fourth batch adds 24 Godot editor messages. Eight guide an action, eight ask the user to confirm an action, and eight report an error. The private pool now holds 96 candidates. This batch covers one desktop editor.
+
+| Source record | Value |
+| --- | --- |
+| Source and attribution | [Godot Engine contributors and translators](https://github.com/godotengine/godot-editor-l10n/tree/7dbf6ea64dc26c895203cc72556201018eb0e934) |
+| Source class and license | Permissive license. The [upstream translation policy](https://github.com/godotengine/godot-editor-l10n/blob/7dbf6ea64dc26c895203cc72556201018eb0e934/README.md#license) covers the catalog keys and translations under the [MIT License](https://github.com/godotengine/godot-editor-l10n/blob/7dbf6ea64dc26c895203cc72556201018eb0e934/LICENSE.txt). |
+| Revision and retrieval date | `7dbf6ea64dc26c895203cc72556201018eb0e934`, retrieved 2026-12-05 |
+| Preparation | Selected entries from the Simplified Chinese editor catalog and stored each decoded Chinese message verbatim. Nine messages contain placeholders and four contain embedded line breaks. |
+| SHA-256 of the private source record | `4307b944adc5df7b8c4342b94f776a5b874120b3ba450ae60b8afb7c45141c27` |
+| SHA-256 of the fourth batch | `f088871efe25dff39ebd9353463940de0c3f29683fc216a9436509f7812188c3` |
+| SHA-256 of the combined pool | `1e29e3bf1b72eb3497ce351cac8705d5a9082f293f48c6f03ddde3e75791822a` |
+
+Godot did not appear in the recorded Blind-v1 or Blind-v2 sources. The 24 messages passed exact and near-duplicate checks against one another, the previous 72 inputs (including individual dialogue turns), and 972 pinned reference files. The near-duplicate threshold was 0.85. A second catalog reader matched all 24 messages byte for byte. An offline rerun reproduced the new batch and the full pool, with the previous entries in their original order. The candidates await annotation and formal scoring.
