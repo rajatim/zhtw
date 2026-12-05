@@ -196,3 +196,24 @@ The fourth batch adds 24 Godot editor messages. Eight guide an action, eight ask
 | SHA-256 of the combined pool | `1e29e3bf1b72eb3497ce351cac8705d5a9082f293f48c6f03ddde3e75791822a` |
 
 Godot did not appear in the recorded Blind-v1 or Blind-v2 sources. The 24 messages passed exact and near-duplicate checks against one another, the previous 72 inputs (including individual dialogue turns), and 972 pinned reference files. The near-duplicate threshold was 0.85. A second catalog reader matched all 24 messages byte for byte. An offline rerun reproduced the new batch and the full pool, with the previous entries in their original order. The candidates await annotation and formal scoring.
+
+## First coverage inventory, 2026-12-05
+
+We reviewed the 96 original inputs to plan the next collection batch. Each entry has a proposed domain and one main conversion risk. The figures below count planning agreements. A pending label in one dimension does not prevent counting the other. No maintainer decisions or expected translations were recorded. The private candidate pool still matches the fourth batch checksum.
+
+| Domain | Starting share | Regional word or meaning | Wording or name to protect | Ordinary script conversion | Risk under review | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Developer and technical text | 25% | 1 | 2 | 2 | 1 | 6 |
+| Interface messages | 20% | 3 | 1 | 5 | 14 | 23 |
+| Known model-generated text | 15% | 0 | 0 | 0 | 0 | 0 |
+| Formal documents and news | 15% | 0 | 0 | 0 | 0 | 0 |
+| Social and everyday text | 15% | 0 | 0 | 18 | 26 | 44 |
+| Legal, financial and medical text | 10% | 0 | 0 | 0 | 0 | 0 |
+| Domain under review | — | 1 | 0 | 13 | 9 | 23 |
+| **Total** | **100%** | 5 | 3 | 38 | 50 | **96** |
+
+Both labels were usable for 32 inputs. The private maintainer queue contains the other 64 inputs, with both proposals and the reason for deferral. Of these, 14 need a domain decision only, 41 need a risk decision only and nine need both. The previous benchmark used starting risk shares of 40% for regional word choices, 40% for protecting wording and 20% for ordinary script conversion. These weights guide collection until the next sampling plan is frozen.
+
+We used a cue-based first pass and a separate on-device language-model pass with a general regional vocabulary list. Gemini reviewed the general rubric and suggested terms without receiving any case text or labels. An early model pass overused the ordinary-script label. We discarded its results and checked the revised method against 12 synthetic examples (four per risk), all of which received their intended risk label. Differences, competing risks and evidence that did not match the source text remained in the private queue. Agreement between the two methods is provisional.
+
+For batch five, prioritize 24 formal notices or news items from a new, clearly licensed source. The four current sources cover technical documentation, recipes, service dialogue and software interfaces. Formal writing and known model-generated text each start at 15%, and high-stakes text starts at 10%. Formal writing is the first choice because a dated notice has a traceable publisher and can fill a missing domain without commissioning new material. Screen the proposed texts against previous benchmarks before adding them.
