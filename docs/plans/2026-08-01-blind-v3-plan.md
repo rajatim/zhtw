@@ -320,3 +320,20 @@ Two early methods failed checks on synthetic examples and were discarded before 
 Across 192 inputs, the provisional primary counts are five for regional wording, 15 for protection and 61 for ordinary script conversion. The remaining 111 await a primary-risk decision, including the 11 new inputs with evidence for both risks. This inventory preserves the original pool. Expected translations and accuracy scores are still pending.
 
 For the next batch, collect 24 Simplified Chinese interface messages from a second, clearly licensed desktop application. Godot supplied the only dedicated interface batch so far, with 24 of 192 inputs (12.5%) against a starting domain weight of 20%. Prioritize everyday tasks such as managing files, printing and using input devices. Select by task before any converter run, and favor self-contained instructions that make sense without a code name or option.
+
+## Second desktop interface source, 2026-12-07
+
+The ninth batch adds 24 Simplified Chinese interface messages from Files, a Windows file manager. Six cover browsing files, six cover organizing them and six cover pointer actions. Five cover deletion or recovery, and one covers the clipboard. Printing remains a gap in this batch. Godot and Files together supplied 48 of the 216 candidates (22.2%). This is the share from dedicated interface sources. The final domain count depends on individual review.
+
+| Source record | Value |
+| --- | --- |
+| Source and attribution | Files Community and contributors to its Simplified Chinese translation. [Files v4.1.3 source](https://github.com/files-community/Files/tree/5575070660267f3f27f91bbb67c357d309644bf6) |
+| License and edition | The pinned v4.1.3 source carries the MIT license. Its translation configuration links the English resources to the locale catalogs. [License at this revision](https://github.com/files-community/Files/blob/5575070660267f3f27f91bbb67c357d309644bf6/LICENSE) · [Translation configuration](https://github.com/files-community/Files/blob/5575070660267f3f27f91bbb67c357d309644bf6/crowdin.yml) |
+| Selection | Collected on 2026-12-07. Each input contains one complete, unchanged Chinese resource value describing a desktop task. Its resource key also identifies an English entry and a use in the interface code. |
+| SHA-256 of the private source record | `58956020ce8e487ecabf1a741ef8cdd08f8110523f61f2a3ad1087e82e101fa6` |
+| SHA-256 of the ninth batch | `863b51c29263061f916c731f60ad940adc4ba2d8075a1fba16f1e79dd98c0426` |
+| SHA-256 of the combined pool | `3011c1acbac143b9e88f3b852523726dbeaff00724855167c3c8bcb7813374d4` |
+
+Two XML readers matched all 24 Chinese strings exactly. We traced their resource keys to 19 interface source files and checked the language of each string. This verifies the source text and where the application uses it. On-screen behavior was not tested. A search for the publisher, project domain and Files UWP name found no matches in the source details of 8,864 earlier blind benchmark entries.
+
+Exact and near-duplicate checks found no matches within the batch, against the original 192 inputs and their lines and sentences, or against 345,335 distinct normalized strings from 972 pinned reference files. The near-duplicate threshold was 0.85. Offline replay reproduced the batch and the combined pool byte for byte, with the original inputs in order. Individual risk labels, expected translations and accuracy scores are still pending for these 24 messages.
