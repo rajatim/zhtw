@@ -285,3 +285,20 @@ The clearest contribution from the news batch was five cases involving wording o
 Across all 168 inputs, the two inventories give provisional primary risks for 74 cases. These include five regional wording cases, eight protection cases and 61 ordinary script cases. The other 94 await a primary-risk decision. The broader maintainer queue contains 108 distinct inputs, including 14 from the first inventory that need only a domain decision. The input pool and the earlier 64-item queue retain their original checksums. Expected translations and accuracy scores are still pending.
 
 For the next batch, collect 24 Simplified Chinese instructions from a second developer documentation source covering a command-line tool or an SDK. The benchmark gives developer text a starting weight of 25%. The ECharts handbook is the only dedicated developer source so far and supplied 24 of 168 inputs (14.3%). Other collections may also contain developer text. The final domain count depends on individual review. Look for prose that explains an option or configuration key so the benchmark can cover both regional terminology and exact technical identifiers. Select by the documented task and source license before any converter run.
+
+## Second developer documentation source, 2026-12-06
+
+The eighth batch adds 24 Simplified Chinese instructions from the Helm 3 manual. Thirteen explain a command-line option and 11 explain a configuration field. Across 15 pages, 17 different names appear as the main option or field in a sentence. Together, the ECharts and Helm manuals supplied 48 of the 192 inputs (25%). This share counts inputs by source. Each input still needs its own domain and risk review before it can count toward the final benchmark mix.
+
+| Source record | Value |
+| --- | --- |
+| Source and attribution | Helm Authors, [Helm 3 Chinese documentation](https://helm.sh/zh/docs/v3/) |
+| License and changes | The documentation is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We took complete sentences and removed Markdown formatting, including the backticks around code. The words and technical names match the visible source text. |
+| Revision | [Pinned source repository revision](https://github.com/helm/helm-www/tree/af4ceca0d6d0d305d88e5c2d91f3f30aaa011dcc), collected on 2026-12-06. The private record keeps the source files, their Git and SHA-256 checksums, and each sentence’s location. |
+| SHA-256 of the private source record | `7423150a68764abc16b79801d846f63f7f2d81f9b80bf8e71c9a97f0fe422917` |
+| SHA-256 of the eighth batch | `38115c5fc637817260a1c7772f64fc557d9d03dafdf71a0e1bbfc386d822185a` |
+| SHA-256 of the combined pool | `f21db1ad7789356cead87df9b4dbce34421870bf5cf6c98f6e4f1b619b6dfce0` |
+
+We chose sentences that explain what a named option or field does. A local model identified the name and a phrase from the sentence explaining its use. A separate Markdown reader found all 24 complete sentences in the rendered source pages and matched every inline code span exactly. A language check identified the prose in all 24 as Simplified Chinese.
+
+A search of the source details for 8,864 earlier blind benchmark entries found no Helm source. Exact and near-duplicate checks found no matches within the new batch, against the previous 168 inputs and their individual lines and sentences, or against 345,335 distinct normalized reference strings from 972 pinned files. The near-duplicate threshold was 0.85. Offline replay reproduced the 24 inputs and the 192-entry pool, including the original 168 in order. Expected translations and accuracy scores are still pending.
