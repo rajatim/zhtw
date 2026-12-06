@@ -302,3 +302,21 @@ The eighth batch adds 24 Simplified Chinese instructions from the Helm 3 manual.
 We chose sentences that explain what a named option or field does. A local model identified the name and a phrase from the sentence explaining its use. A separate Markdown reader found all 24 complete sentences in the rendered source pages and matched every inline code span exactly. A language check identified the prose in all 24 as Simplified Chinese.
 
 A search of the source details for 8,864 earlier blind benchmark entries found no Helm source. Exact and near-duplicate checks found no matches within the new batch, against the previous 168 inputs and their individual lines and sentences, or against 345,335 distinct normalized reference strings from 972 pinned files. The near-duplicate threshold was 0.85. Offline replay reproduced the 24 inputs and the 192-entry pool, including the original 168 in order. Expected translations and accuracy scores are still pending.
+
+## What the 24 Helm instructions can test, 2026-12-06
+
+We checked the main option or configuration name in each input against the Helm source. All 24 matched exactly. A separate on-device reading chose the same main name in 22 cases. The regional wording review looked only at the prose around the code.
+
+| Regional wording in the prose | Inputs | Provisional primary risk |
+| --- | ---: | --- |
+| The word and its technical meaning have regional usage evidence | 11 | Both wording and name protection are relevant. A maintainer will choose the main risk. |
+| A word may differ by region, but the evidence is incomplete | 4 | Wording needs review. |
+| The review found no clear regional cue | 9 | Seven provisionally test name protection. Two need review because the readings picked different main names. |
+
+We checked general computing terms against the Simplified Chinese and Taiwan Chinese translations of the same English messages in Git. A positive finding needed a word outside code, at least two paired messages that showed different word choices, and a local reading that confirmed the technical meaning in the Helm sentence. Git provides evidence from one software project. The vocabulary list has limited coverage. [Git Simplified Chinese catalog](https://github.com/git/git/blob/9a2fb147f2c61d0cab52c883e7e26f5b7948e3ed/po/zh_CN.po) · [Git Taiwan Chinese catalog](https://github.com/git/git/blob/9a2fb147f2c61d0cab52c883e7e26f5b7948e3ed/po/zh_TW.po)
+
+Two early methods failed checks on synthetic examples and were discarded before use on the benchmark inputs. The final method passed six of six name checks and 11 of 12 meaning checks. We excluded the concept from the failed meaning check from automatic decisions. Gemini reviewed the general review criteria only. The records and all 17 primary-risk decisions awaiting human review stay private.
+
+Across 192 inputs, the provisional primary counts are five for regional wording, 15 for protection and 61 for ordinary script conversion. The remaining 111 await a primary-risk decision, including the 11 new inputs with evidence for both risks. This inventory preserves the original pool. Expected translations and accuracy scores are still pending.
+
+For the next batch, collect 24 Simplified Chinese interface messages from a second, clearly licensed desktop application. Godot supplied the only dedicated interface batch so far, with 24 of 192 inputs (12.5%) against a starting domain weight of 20%. Prioritize everyday tasks such as managing files, printing and using input devices. Select by task before any converter run, and favor self-contained instructions that make sense without a code name or option.
