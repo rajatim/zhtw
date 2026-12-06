@@ -337,3 +337,22 @@ The ninth batch adds 24 Simplified Chinese interface messages from Files, a Wind
 Two XML readers matched all 24 Chinese strings exactly. We traced their resource keys to 19 interface source files and checked the language of each string. This verifies the source text and where the application uses it. On-screen behavior was not tested. A search for the publisher, project domain and Files UWP name found no matches in the source details of 8,864 earlier blind benchmark entries.
 
 Exact and near-duplicate checks found no matches within the batch, against the original 192 inputs and their lines and sentences, or against 345,335 distinct normalized strings from 972 pinned reference files. The near-duplicate threshold was 0.85. Offline replay reproduced the batch and the combined pool byte for byte, with the original inputs in order. Individual risk labels, expected translations and accuracy scores are still pending for these 24 messages.
+
+## Regional wording in Files and the printing decision, 2026-12-07
+
+Seven of the 24 Files messages contain an action or gesture for which we found a regional word choice. These cover four distinct action terms. The table counts each message once. A supported term can appear alongside another word that still needs review.
+
+| Strongest supported finding in the message | Inputs |
+| --- | ---: |
+| Action or gesture only | 6 |
+| Both an action and an object or interface term | 1 |
+| Object or interface term only | 1 |
+| A possible difference needs more evidence | 11 |
+| No specific clue found in the vocabulary reviewed | 5 |
+| **Total** | **24** |
+
+We checked each word against the English message for the same Files resource. For a positive finding, the same difference in word choice had to appear in both Nautilus and Thunar, using their Simplified Chinese and Taiwan Chinese translations of matching English messages. We required at least two distinct English messages across the projects, including one short example. These sources show how two file managers use the terms. [Nautilus translation catalogs](https://github.com/GNOME/nautilus/tree/0b6a85dc214a9004711c8d96205f362cab0e0613/po) · [Thunar translation catalogs](https://github.com/xfce-mirror/thunar/tree/d092c744055d2b49c675e1240add026dfb9727a3/po)
+
+A separate offline reading checked the word’s role without seeing a proposed Taiwan form. It passed six of eight synthetic checks and confused a state and part of a control name with actions. We held ambiguous uses for review and checked the English verb in all seven messages counted for actions. The private worksheet records each cue and its evidence. Human decisions, expected translations and accuracy scores remain pending.
+
+**Collect a small printing pilot next.** We screened all 216 Chinese inputs and the English originals of the 24 Godot and 24 Files messages. None matched the printing cues we checked. The GTK 4.18.0 catalogs supply examples of Simplified Chinese and Taiwan Chinese wording for printing, printers and print preview. We propose two messages each for choosing a printer, changing paper or duplex settings, previewing a job, and handling the queue or an error. These eight messages are still to be collected. Source selection and the license and overlap checks come next. The pool remains at 216. [GTK translation catalogs](https://github.com/GNOME/gtk/tree/cc053c489d5f5ae51497677ab74bb968aac1dc3d/po)
