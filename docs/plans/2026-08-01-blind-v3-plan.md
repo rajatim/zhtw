@@ -250,3 +250,21 @@ The sixth batch adds 24 Simplified Chinese messages written by one local model. 
 | SHA-256 of the combined pool | `3b0cfc322e3c2bdfd6e04d0f1aa51b8715ba1339b536b89ca04b20d8de2ca8c2` |
 
 A second reader matched all 24 messages to the text fields in their raw model responses. Exact and near-duplicate checks covered complete messages and individual sentences, the previous 120 inputs, and 345,335 distinct reference strings from 972 pinned files. There were no matches at the 0.85 near-duplicate threshold. Replaying the archived responses reproduced the batch and the combined pool, with the first 120 entries in their original order. The candidates await annotation and formal scoring.
+
+## Financial services source pilot, 2026-12-06
+
+The seventh batch adds 24 Simplified Chinese sentences about financial procedures from 12 U.S. consumer finance booklets. They cover tasks such as opening an account, using a debit card and checking a credit report. The private pool grew from 144 to 168 candidates. The procedures apply to U.S. services.
+
+| Source record | Value |
+| --- | --- |
+| Source and attribution | [United States Federal Trade Commission (FTC), Simplified Chinese consumer publications](https://consumer.gov/language/chinese) |
+| Source class and terms | The FTC describes its own consumer education materials as public domain and notes exceptions for third-party material. This collection uses agency text and excludes third-party quotations and graphics. [FTC website policy](https://www.ftc.gov/policy-notices/website-policy) · [FTC consumer education reuse guidance](https://consumer.ftc.gov/features/librarians) |
+| Edition and collection | The booklets carry an August 2024 imprint. The private record includes the official PDF URLs, retrieval times, page and line locations, and checksums of the page-numbered text snapshots collected on 2026-12-06. |
+| Selection | Kept complete sentences that identify a financial task and its object. Removed PDF list markers and joined wrapped lines. |
+| SHA-256 of the private source record | `f658aa1d82500bd1fa41f7d1eae62a603767eadb23fb2f7a41206485a596aa60` |
+| SHA-256 of the seventh batch | `3140b51d517cf4656c7856b3dd90684deb5f4f2fc838845781b439ad2f9a3b74` |
+| SHA-256 of the combined pool | `2d85c4b39e7ddcb2b485a3fb0db58173d40de1077f41c06f0cbb5e09ed83e555` |
+
+For 22 inputs, the Chinese text matched on two sites run by the same publisher, consumer.gov and the FTC bulk-order catalog. The other two inputs came from one account-opening PDF on consumer.gov. We retrieved that same file twice. The catalog separately confirmed the booklet’s title and publication month. The collection stores the extracted page text. The checksums cover those text records and the candidate data.
+
+Blind-v2 used four other FTC booklets. None of the 24 sentences appeared within the 252 earlier FTC excerpts, after removing layout spaces and ignoring the final full stop of each new sentence. Exact and near-duplicate checks against the other new sentences, the previous 144 inputs and 345,335 distinct reference strings from 972 pinned files found no matches at the 0.85 similarity threshold. Offline replay reproduced the batch and the 168-entry pool with the previous entries in order. This collection step ends at input verification. Annotation and converter scoring are pending.
