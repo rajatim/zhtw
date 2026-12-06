@@ -217,3 +217,21 @@ Both labels were usable for 32 inputs. The private maintainer queue contains the
 We used a cue-based first pass and a separate on-device language-model pass with a general regional vocabulary list. Gemini reviewed the general rubric and suggested terms without receiving any case text or labels. An early model pass overused the ordinary-script label. We discarded its results and checked the revised method against 12 synthetic examples (four per risk), all of which received their intended risk label. Differences, competing risks and evidence that did not match the source text remained in the private queue. Agreement between the two methods is provisional.
 
 For batch five, prioritize 24 formal notices or news items from a new, clearly licensed source. The four current sources cover technical documentation, recipes, service dialogue and software interfaces. Formal writing and known model-generated text each start at 15%, and high-stakes text starts at 10%. Formal writing is the first choice because a dated notice has a traceable publisher and can fill a missing domain without commissioning new material. Screen the proposed texts against previous benchmarks before adding them.
+
+## News reporting source pilot, 2026-12-06
+
+The fifth batch adds 24 Simplified Chinese news sentences from 24 different articles by three VOA Chinese reporters. This brings the private pool from 96 to 120 candidates and provides the first pilot for the formal documents and news category. All 24 come from one newsroom.
+
+| Source record | Value |
+| --- | --- |
+| Source and attribution | [Voice of America, Chinese Service](https://www.voachinese.com/) |
+| Source class and terms | VOA’s terms place text it produces exclusively in the public domain. Third-party material has separate terms. [Chinese terms](https://www.voachinese.com/p/3874.html) · [English terms](https://learningenglish.voanews.com/p/5374.html) |
+| Retrieval and revision | Retrieved 2026-12-06. The private source record contains each article’s URL, publication and retrieval times, byline, and SHA-256 of the archived HTML. |
+| Selection | For each article, checked the named byline and reporter’s role, looked for a reference to the reporter’s own interview or observation, and rejected stories whose article body mentioned a wire service. Selected one complete event description after screening out quotations, attribution markers, and captions. |
+| SHA-256 of the private source record | `221111574e3941705c6a4c3333a3a5339c99f8af75575767b51a56f05208da6e` |
+| SHA-256 of the fifth batch | `e1ce9a253942e5d598d9a7a27beb4b2978aab70560670349229c870254ea4606` |
+| SHA-256 of the combined pool | `a5443198db42d00f4239ec5b60186b6fbabf8f0e01fbdcb89fd68c930fe50da2` |
+
+A search for VOA’s names and domains found no matches in the source details of 8,864 earlier blind benchmark entries. The 24 sentences passed exact and near-duplicate checks within the batch, against the previous 96 inputs and their individual lines, and against 345,335 distinct strings from 972 pinned reference files. The near-duplicate threshold was 0.85. A second HTML reader extracted the same 24 sentences from the archived articles and matched their UTF-8 text exactly. Offline replay reproduced the batch and the full pool with the original 96 entries in order.
+
+The 64 items awaiting maintainer decisions in the first coverage inventory are unchanged. That inventory covers the original 96 inputs. The new candidates await annotation and formal scoring.
