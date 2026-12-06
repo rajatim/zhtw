@@ -268,3 +268,20 @@ The seventh batch adds 24 Simplified Chinese sentences about financial procedure
 For 22 inputs, the Chinese text matched on two sites run by the same publisher, consumer.gov and the FTC bulk-order catalog. The other two inputs came from one account-opening PDF on consumer.gov. We retrieved that same file twice. The catalog separately confirmed the booklet’s title and publication month. The collection stores the extracted page text. The checksums cover those text records and the candidate data.
 
 Blind-v2 used four other FTC booklets. None of the 24 sentences appeared within the 252 earlier FTC excerpts, after removing layout spaces and ignoring the final full stop of each new sentence. Exact and near-duplicate checks against the other new sentences, the previous 144 inputs and 345,335 distinct reference strings from 972 pinned files found no matches at the 0.85 similarity threshold. Offline replay reproduced the batch and the 168-entry pool with the previous entries in order. This collection step ends at input verification. Annotation and converter scoring are pending.
+
+## Risk coverage of the latest 72 inputs, 2026-12-06
+
+We reviewed batches five through seven to choose what to collect next. The source receipts identify the three groups. Two passes reviewed each input for its main conversion risk. One used word and name cues. A separate on-device model read each input in context, and its observations were checked against the general vocabulary list from the first inventory. For a specific risk, both passes had to point to overlapping wording in the input. Unclear cases and high-stakes material went to the maintainer queue. These are provisional planning labels.
+
+| Source group | Regional word or meaning | Wording or name to protect | Ordinary script conversion | Awaiting review | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| News reports | 0 | 5 | 6 | 13 | 24 |
+| Model-generated writing | 0 | 0 | 17 | 7 | 24 |
+| Financial instructions | 0 | 0 | 0 | 24 | 24 |
+| **Total** | **0** | **5** | **23** | **44** | **72** |
+
+The clearest contribution from the news batch was five cases involving wording or names to protect. The generated batch added 17 ordinary script cases. All 24 financial instructions require human review. Both passes suggested regional wording for three of them and ordinary script conversion for 13. They differed on the other eight. The three possible regional wording cases come first in the financial review queue.
+
+Across all 168 inputs, the two inventories give provisional primary risks for 74 cases. These include five regional wording cases, eight protection cases and 61 ordinary script cases. The other 94 await a primary-risk decision. The broader maintainer queue contains 108 distinct inputs, including 14 from the first inventory that need only a domain decision. The input pool and the earlier 64-item queue retain their original checksums. Expected translations and accuracy scores are still pending.
+
+For the next batch, collect 24 Simplified Chinese instructions from a second developer documentation source covering a command-line tool or an SDK. The benchmark gives developer text a starting weight of 25%. The ECharts handbook is the only dedicated developer source so far and supplied 24 of 168 inputs (14.3%). Other collections may also contain developer text. The final domain count depends on individual review. Look for prose that explains an option or configuration key so the benchmark can cover both regional terminology and exact technical identifiers. Select by the documented task and source license before any converter run.
