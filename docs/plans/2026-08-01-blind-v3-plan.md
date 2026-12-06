@@ -235,3 +235,18 @@ The fifth batch adds 24 Simplified Chinese news sentences from 24 different arti
 A search for VOA’s names and domains found no matches in the source details of 8,864 earlier blind benchmark entries. The 24 sentences passed exact and near-duplicate checks within the batch, against the previous 96 inputs and their individual lines, and against 345,335 distinct strings from 972 pinned reference files. The near-duplicate threshold was 0.85. A second HTML reader extracted the same 24 sentences from the archived articles and matched their UTF-8 text exactly. Offline replay reproduced the batch and the full pool with the original 96 entries in order.
 
 The 64 items awaiting maintainer decisions in the first coverage inventory are unchanged. That inventory covers the original 96 inputs. The new candidates await annotation and formal scoring.
+
+## Model-generated writing pilot, 2026-12-06
+
+The sixth batch adds 24 Simplified Chinese messages written by one local model. The prompts asked for notices, practical instructions, work updates and chat replies, with six situations per format. The private collection now holds 144 candidates. This is the first Blind-v3 batch collected specifically for model-generated writing.
+
+| Source record | Value |
+| --- | --- |
+| Source and model | Project-original fictional situations, written for this collection. The generator used [Qwen2.5-1.5B-Instruct, Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/tree/91cad51170dc346986eccefdc2dd33a9da36ead9). The model distribution uses the [Apache 2.0 license](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/blob/91cad51170dc346986eccefdc2dd33a9da36ead9/LICENSE). |
+| Generation and record | Generated on 2026-12-06. Each run used one situation in a fresh context. Its private record stores the full prompt, model revision and weight checksum, runner version, sampling settings, UTC timestamps and raw response. |
+| Selection | A language check identified Simplified Chinese. A separate local model ranked the 24 situations by similarity to each reply. The intended situation had to rank first. The collector rejected any message that appeared in full in its prompt after removing final punctuation. |
+| SHA-256 of the private source record | `dcac5591b075913fb0f3bf5668d1e43f77ab7f63f102661fb97ef8a9e247a08f` |
+| SHA-256 of the sixth batch | `62671e364c8b53e381b3c41d5dad4219307c1a47258ea307e4aeb9e3104106a3` |
+| SHA-256 of the combined pool | `3b0cfc322e3c2bdfd6e04d0f1aa51b8715ba1339b536b89ca04b20d8de2ca8c2` |
+
+A second reader matched all 24 messages to the text fields in their raw model responses. Exact and near-duplicate checks covered complete messages and individual sentences, the previous 120 inputs, and 345,335 distinct reference strings from 972 pinned files. There were no matches at the 0.85 near-duplicate threshold. Replaying the archived responses reproduced the batch and the combined pool, with the first 120 entries in their original order. The candidates await annotation and formal scoring.
