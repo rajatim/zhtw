@@ -356,3 +356,28 @@ We checked each word against the English message for the same Files resource. Fo
 A separate offline reading checked the word’s role without seeing a proposed Taiwan form. It passed six of eight synthetic checks and confused a state and part of a control name with actions. We held ambiguous uses for review and checked the English verb in all seven messages counted for actions. The private worksheet records each cue and its evidence. Human decisions, expected translations and accuracy scores remain pending.
 
 **Collect a small printing pilot next.** We screened all 216 Chinese inputs and the English originals of the 24 Godot and 24 Files messages. None matched the printing cues we checked. The GTK 4.18.0 catalogs supply examples of Simplified Chinese and Taiwan Chinese wording for printing, printers and print preview. We propose two messages each for choosing a printer, changing paper or duplex settings, previewing a job, and handling the queue or an error. These eight messages are still to be collected. Source selection and the license and overlap checks come next. The pool remains at 216. [GTK translation catalogs](https://github.com/GNOME/gtk/tree/cc053c489d5f5ae51497677ab74bb968aac1dc3d/po)
+
+## Printing interface pilot, 2026-12-07
+
+The tenth batch adds eight Simplified Chinese messages from Apache OpenOffice 4.1.16. Adding these eight messages brings the private pool from 216 to 224 candidates. We selected the source text by task. Collection and verification used no converter output.
+
+| Planned task | Coverage in this batch | Messages |
+| --- | --- | ---: |
+| Choose a printer | Printer selection | 2 |
+| Change paper or duplex settings | Paper size and paper source | 2 |
+| Preview a print job | Document preview | 2 |
+| Handle the queue or an error | Printer errors | 2 |
+
+The first three rows contain six extended tips. For each tip, we matched a help bookmark to its control or command. Both messages in the last row appear in error dialog code. Duplex settings and print queue controls remain open. We verified the source files and left on-screen display, physical printing and converter scoring untested.
+
+| Source record | Value |
+| --- | --- |
+| Source and rights | The Apache Software Foundation and contributors. The Simplified Chinese catalog names the Apache License 2.0 in its header. [OpenOffice 4.1.16 source](https://github.com/apache/openoffice/tree/277251aa7ecd29029fba9e68f043c890fa833362) · [License](https://github.com/apache/openoffice/blob/277251aa7ecd29029fba9e68f043c890fa833362/main/LICENSE) · [NOTICE](https://github.com/apache/openoffice/blob/277251aa7ecd29029fba9e68f043c890fa833362/main/NOTICE) |
+| Preparation | Collected on 2026-12-07. We kept each complete message and its line breaks. We verified all 15 archived files against the Git file hashes at the linked 4.1.16 revision. |
+| SHA-256 of the private source record | `2dfc0b91f5e5ef754c5e3d975590ca024d69b603de5c67d35305c93bdf8a4091` |
+| SHA-256 of the tenth batch | `b37e5f1e884089c9e7a6c91552dbd406a3df71d5450267ca6320cdabbc6aff58` |
+| SHA-256 of the combined pool | `cb3c085bd3451b4645bcf4f31e9a5b5f726fa0835099f84cd60b44213e281530` |
+
+All eight messages matched an English resource and passed a Simplified Chinese language check. A second XML reader confirmed all six tips, and a second decoder confirmed the line breaks in both error messages. A search for OpenOffice and related names in the source details for 8,864 earlier blind benchmark entries found no matches.
+
+Exact and near-duplicate checks found no matches among the eight inputs, against the previous 216 inputs and their lines and sentences, or against 345,335 distinct normalized strings from 972 pinned reference files. The near-duplicate threshold was 0.85. An offline replay reproduced the batch and combined pool byte for byte and preserved the order of the first 216 entries. Human review and accuracy scoring are still pending.
