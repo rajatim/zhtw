@@ -46,6 +46,7 @@
   "pnpm": {
     "overrides": {
       "esbuild": "0.28.1",
+      "happy-dom>ws": "^8.23.0",
       "postcss": "8.5.23",
       "vite": "8.1.7"
     }
