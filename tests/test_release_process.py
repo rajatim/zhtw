@@ -1269,7 +1269,10 @@ def test_release_gate_uses_pinned_corpus_and_go_lint() -> None:
     lock = read("tests/data/corpus.lock").strip()
 
     assert "release-gate: test-corpus-prepare" in makefile
-    assert "golangci-lint/cmd/golangci-lint@v1.64.8" in makefile
+    assert "golangci-lint/v2/cmd/golangci-lint@v2.16.0" in makefile
+    lint_config = read("sdk/go/.golangci.yml")
+    assert 'version: "2"' in lint_config
+    assert "- std-error-handling" in lint_config
     assert len(lock) == 40
     assert all(char in "0123456789abcdef" for char in lock)
 
