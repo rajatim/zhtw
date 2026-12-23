@@ -19,7 +19,7 @@
     }
   },
   "files": ["dist", "README.md", "LICENSE"],
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=22" },
   "repository": {
     "type": "git",
     "url": "https://github.com/rajatim/zhtw.git",
@@ -35,7 +35,7 @@
     "bench": "tsx scripts/bench.ts"
   },
   "devDependencies": {
-    "@types/node": "^20.11.0",
+    "@types/node": "^22.0.0",
     "happy-dom": "^21.0.4",
     "tsup": "^8.5.1",
     "tsx": "^4.22.4",

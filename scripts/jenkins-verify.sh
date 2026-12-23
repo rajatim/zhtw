@@ -95,7 +95,7 @@ verify_sdk_matrix() {
         (cd sdk/java && JAVA_HOME="$java_home" PATH="$java_home/bin:$PATH" mvn verify --batch-mode)
     done
 
-    for version in 20 22; do
+    for version in 22 24; do
         node_bin="$TOOLS_ROOT/node-$version/bin"
         [ -x "$node_bin/node" ] || die "Node $version is missing at $node_bin"
         (

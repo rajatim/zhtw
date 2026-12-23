@@ -20,7 +20,7 @@ Python 的 `load_profile` 從 4.6.0 起就能載入自訂規則檔。如果兩�
 
 - Python：3.10～3.13。
 - Java：11 以上；候選版本以 11、17、21 驗證。
-- Node.js：20 以上；候選版本以 20、22 驗證。
+- Node.js：22 以上；候選版本以 22、24 驗證。
 - Rust：最低支援 toolchain 1.80.1，並驗證 stable。
 - .NET：`netstandard2.0` 與 `net8.0`。
 - Go 與 Browser WASM 的實際需求以各套件 README 為準。

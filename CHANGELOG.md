@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- TypeScript SDK（`zhtw-js`）改為需要 Node.js 22 以上。Node.js 20 已於 2026 年 4 月停止維護，候選版本改以 Node.js 22 與 24 驗證。
+
 ### Fixed
 - 簡體中文的「请参阅配置文档」會轉成「請參閱設定文件」。關閉視窗前會「儲存文件」，長期保管時則保留「保存文件原件」。這些片語再次轉換也維持相同結果。
 - 修正簡體中文「返回」和後方詞語被錯誤斷詞的問題，例如 `返回文件夹` 現在會一次轉成「返回資料夾」。

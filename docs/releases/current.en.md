@@ -20,7 +20,7 @@ See the [4.5.0 CHANGELOG](https://github.com/rajatim/zhtw/blob/main/CHANGELOG.md
 
 - Python: 3.10 to 3.13.
 - Java: 11 or later; candidates are tested on 11, 17, and 21.
-- Node.js: 20 or later; candidates are tested on 20 and 22.
+- Node.js: 22 or later; candidates are tested on 22 and 24.
 - Rust: minimum supported toolchain 1.80.1, plus stable.
 - .NET: `netstandard2.0` and `net8.0`.
 - See each package README for Go and Browser WASM requirements.
