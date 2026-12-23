@@ -473,7 +473,7 @@ test-rust: ## Run Rust SDK and WASM host tests
 test-go: ## Run Go SDK tests, vet, and lint
 	cd sdk/go && go test ./... -race
 	cd sdk/go && go vet ./...
-	cd sdk/go && go run github.com/golangci/golangci-lint/cmd/golangci-lint@v1.64.8 run
+	cd sdk/go && go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0 run
 
 test-dotnet: ## Run .NET SDK tests
 	cd sdk/dotnet && DOTNET_ROLL_FORWARD=Major dotnet test tests/Zhtw.Tests/Zhtw.Tests.csproj -c Release

@@ -1,0 +1,10 @@
+# golangci-lint v2. Keep the v1 default exclusions, so the rule set is the same
+# as with v1.64.8 (v1 cannot read Go 1.27 export data).
+version: "2"
+linters:
+  exclusions:
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
