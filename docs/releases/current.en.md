@@ -2,6 +2,14 @@
 
 Current version: **4.6.1** (2026-11-30). [Release notes](https://github.com/rajatim/zhtw/releases/tag/v4.6.1)
 
+## 4.7.0 highlights
+
+<!-- zhtw:disable -->
+- The word 返回 (go back) is no longer mixed up with the word after it. Simplified Chinese `返回文件夹` now becomes 返回資料夾 in one pass.
+- Eight Simplified Chinese phrases with `文档` (document) are fixed. For example, `请参阅配置文档` becomes 請參閱設定文件, `保存文档后关闭窗口` becomes 儲存文件後關閉視窗, and `长期保存文档原件` becomes 長期保存文件原件. Converting them again gives the same result. Other wording keeps the existing rules.
+- The TypeScript SDK (`zhtw-js`) needs Node.js 22 or later. Node.js 20 reached end of life in April 2026. The other SDK requirements and the conversion API are unchanged.
+<!-- zhtw:enable -->
+
 ## 4.6.1 highlights
 
 Python's `load_profile` has supported custom rule files since 4.6.0. If two selected rules give different targets for the same source term, 4.6.1 reports the filename, the source term, and each rule ID with its target. [Custom rule example](../reference/rule-schema-v2.en.md)

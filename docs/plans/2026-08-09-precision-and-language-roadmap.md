@@ -173,7 +173,10 @@ Neither document may expand the other's scope independently.
 - opt-in XML/Android resources, gettext, Fluent, ICU message, Markdown, and
   HTML adapters with parser, placeholder, and round-trip structure gates.
 
-### Version 4.7.0: regional source support
+### Later 4.x version: regional source support
+
+Renumbered on 2026-12-28. Version 4.7.0 ships the phrase fixes and the Node.js 22
+requirement instead; this regional work has no version number yet.
 
 - stronger HK coverage;
 - evidence-based Singapore and Macau source packs after the required native

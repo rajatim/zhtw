@@ -18,12 +18,16 @@ PyPI 版已提供[實驗性 Python 文字 profile](rule-schema-v2.md)。呼叫 `
 
 當兩條選用的 profile 規則對同一來源詞指定不同目標時，Python 現在會列出檔名、來源詞，以及每條規則的 ID 與目標詞。[4.6.1 發布紀錄](https://github.com/rajatim/zhtw/releases/tag/v4.6.1)
 
-## 4.6.x 後續規劃
+## 4.7.0：片語修正與 Node.js 22
+
+修正「返回」的斷詞與八個文件相關片語，並將 TypeScript SDK 的最低需求提高到 Node.js 22。轉換 API 維持不變。[4.7.0 重點](../releases/current.md)
+
+## 4.x 後續規劃
 
 - 蒐集實際編寫詞庫的使用者回饋，作為改善規則編寫與遷移工具的依據，再決定是否讓 `zhtw explain` 或其他 SDK 支援 profile。
 - 為下一輪評測準備獨立資料與審查準則。
 
-## 4.7.0 與 5.0.0：條件式方向
+## 後續 4.x 與 5.0.0：條件式方向
 
 - 只有在公開 API 或轉換契約成熟後，才擴充 profile、context 或更完整的結構化 adapter。
 - 只有真正需要不相容改變時才進 5.0.0；不為了排程製造 major version。
