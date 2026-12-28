@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.7.0] - 2026-12-28
+
 ### Changed
 - TypeScript SDK（`zhtw-js`）改為需要 Node.js 22 以上。Node.js 20 已於 2026 年 4 月停止維護，候選版本改以 Node.js 22 與 24 驗證。
 
@@ -608,7 +610,8 @@ Python / Java / Rust / .NET 程式碼與 4.0.0 **完全相同**，僅為滿足 m
 - `--exclude` 排除目錄
 - 自訂詞庫支援
 
-[Unreleased]: https://github.com/rajatim/zhtw/compare/v4.6.1...HEAD
+[Unreleased]: https://github.com/rajatim/zhtw/compare/v4.7.0...HEAD
+[4.7.0]: https://github.com/rajatim/zhtw/compare/v4.6.1...v4.7.0
 [4.6.1]: https://github.com/rajatim/zhtw/compare/v4.6.0...v4.6.1
 [4.6.0]: https://github.com/rajatim/zhtw/compare/v4.5.0...v4.6.0
 [4.5.0]: https://github.com/rajatim/zhtw/compare/v4.4.5...v4.5.0
