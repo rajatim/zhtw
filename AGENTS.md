@@ -31,7 +31,7 @@
 | 8 | `sdk/rust/zhtw-wasm/package.json` | `"version": "X.Y.Z"` |
 
 **絕對禁止：**
-- ❌ 只升 Python 不升 Java — 會讓 `sdk-java.yml` 的 `mvn deploy` 失敗（Maven Central artifact 不可變）
+- ❌ 只升 Python 不升 Java — Jenkins 會檢查所有套件版本是否一致，不一致就擋下候選（Maven Central artifact 不可變）
 - ❌ 手動改一部分 SDK 就 commit — 請用下面的指令
 - ❌ 論證「某 SDK 沒有 breaking change 所以不用升」 — mono-versioning 優先於 strict SemVer
 
@@ -40,7 +40,7 @@
 ```bash
 # 方法 A：一鍵升版（推薦）
 make bump VERSION=X.Y.Z
-# 會自動：sed 6 個檔案 → zhtw export → version-check 驗證
+# 會自動：執行 scripts/bump_version.py → zhtw export → version-check 驗證
 
 # 方法 B：手動改後驗證
 # ...手動改檔案...
@@ -133,7 +133,7 @@ make version-check   # 任一檔案不一致就 exit 1
 - 修改前先 Read 檔案
 - 加 identity mapping 防誤判
 - 用 `zhtw validate` 檢查衝突
-- 繁體中文回應和 commit
+- 回應和 commit 的語言依維護者的全域規則
 
 ## ❌ DON'T
 
@@ -155,9 +155,9 @@ make docs-build            # 驗證並建置雙語公開文件
 
 | 檔案 | 內容 | 讀取時機 |
 |------|------|----------|
-| @.claude/rules/releasing.md | 版本釋出流程 | 準備釋出版本 |
+| [`.claude/rules/releasing.md`](.claude/rules/releasing.md) | 版本釋出流程 | 準備釋出版本 |
 | `docs/releases/RELEASE-CHECKLIST.md` | 版本釋出核對清單 | 每次升版時逐項勾選 |
-| @.claude/rules/git-workflow.md | 分支策略、提交規範 | 開發分支、合併 |
+| [`.claude/rules/git-workflow.md`](.claude/rules/git-workflow.md) | 分支策略、提交規範 | 開發分支、合併 |
 | `.claude/guides/vocabulary.md` | 詞庫操作 | 新增/修改詞彙 |
 | `.claude/guides/debugging.md` | 問題排查 | 轉換錯誤 |
 | `.claude/guides/decision-trees.md` | 決策樹 | 複雜判斷 |

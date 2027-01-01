@@ -5,3 +5,7 @@ repo_kind: software
 root_directory_allowlist:
   - benchmarks
   - sdk
+
+# Short, and every change needs it, so Claude loads it in every session.
+always_loaded_rules:
+  .claude/rules/git-workflow.md: "Every change needs the branch, merge and commit rules"

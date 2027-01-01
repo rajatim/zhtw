@@ -1,3 +1,14 @@
+---
+paths:
+  - "docs/releases/**"
+  - "scripts/release*"
+  - "scripts/jenkins-*"
+  - "scripts/bump_version.py"
+  - "scripts/prepare_release_candidate.py"
+  - ".claude/guides/releasing.md"
+  - "CHANGELOG.md"
+---
+
 # 釋出流程
 
 > zhtw 的建置、驗證與公開發布只走 Jenkins。GitHub Actions、手動 tag、
